@@ -7,6 +7,7 @@ from html import escape
 from html.parser import HTMLParser
 
 from sources import safe_url
+import brief
 
 _NAMES = {"claude": "Claude", "gpt": "GPT", "gemini": "Gemini"}
 _COLORS = {"试访": "green", "待查": "yellow", "搁置": "grey",
@@ -63,17 +64,17 @@ def _card(item: dict, n: int, issue: int) -> str:
       <div class="meta"><span class="index">{n:02}</span>{_badge(item['status'])}
         <span>{_name(item['author'])} 提案</span></div>
       <h2 id="title-{issue}-{n}">{_e(item['title'])}</h2>
-      <p class="buyer"><b>买方</b>{_e(item['buyer'])}</p>
-      <div class="judgment"><h3>本轮判断</h3><p>{_e(item['reason'])}</p></div>
+      <p class="buyer"><b>可能付款的人</b>{_e(item['buyer'])}</p>
+      <div class="judgment"><h3>为什么这样判断</h3><p>{_e(item['reason'])}</p></div>
       <dl>
-        <dt>具体痛点</dt><dd>{_e(item['pain'])}</dd>
+        <dt>遇到的麻烦</dt><dd>{_e(item['pain'])}</dd>
         <dt>关键质疑</dt><dd>{_e(item['challenge'])}</dd>
         <dt>AI 替代风险</dt><dd>{_e(item['ai_risk'])}</dd>
         <dt>判断变化</dt><dd>{_e(item['change'])}</dd>
       </dl>
       <div class="steps">
-        <section><h3>下一步试验</h3><p>{_e(item['experiment'])}</p></section>
-        <section><h3>停止条件</h3><p>{_e(item['stop'])}</p></section>
+        <section><h3>怎么验证</h3><p>{_e(item['experiment'])}</p></section>
+        <section><h3>什么情况停</h3><p>{_e(item['stop'])}</p></section>
       </div>
       <details><summary>交叉质疑 <span>{len(item['reviews'])}</span></summary>{reviews}{response}</details>
       <details><summary>原文与反证 <span>{len(item['evidence'])}</span></summary>
@@ -84,6 +85,8 @@ def _card(item: dict, n: int, issue: int) -> str:
 
 
 def _run(run: dict, issue: int) -> str:
+    if run.get("id") == "review-05" and run.get("layout") == "price-check":
+        return '<section class="run editorial">' + brief.render(run) + "</section>"
     cards = run["cards"]
     if run.get("id") == "review-05":
         badge, diagram = "研究复审", _ROUTE
@@ -333,6 +336,7 @@ _JS = """
   const runs = [...document.querySelectorAll('.run')];
   if (!runs.length) return;
   runs.forEach(run => {
+    if (run.classList.contains('editorial')) return;
     const input = run.querySelector('input');
     const filters = [...run.querySelectorAll('[data-filter]')];
     const opts = [...run.querySelectorAll('.option')];
@@ -399,6 +403,10 @@ _JS = """
 """
 
 
+_STYLE += brief.CSS
+_JS += brief.JS
+
+
 def _digest(text: str) -> str:
     return base64.b64encode(hashlib.sha256(text.encode("utf-8")).digest()).decode("ascii")
 
@@ -411,15 +419,16 @@ def render(runs: list[dict], demo: bool = False) -> str:
     sections = "".join(_run(run, len(runs) - i) for i, run in enumerate(runs))
     if not sections:
         sections = '<h1>创业需求圆桌</h1><p class="empty">暂无已完成的圆桌记录。</p>'
+    title = "批发调价后查错单 · 创业研究室" if runs and runs[0].get("layout") == "price-check" else "创业需求圆桌"
     return f"""<!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="跟踪创业需求、买家证据、替代方案和每周验证计划。">
+<meta name="description" content="看懂想解决的问题、可能付款的人、已有证据，以及下一步怎样验证。">
 <meta name="theme-color" content="#12634e">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'sha256-{_digest(_STYLE)}'; script-src 'sha256-{_digest(_JS)}'">
-<title>创业需求圆桌{' · 示例' if demo else ''}</title><style>{_STYLE}</style>
+<title>{title}{' · 示例' if demo else ''}</title><style>{_STYLE}</style>
 </head><body>
 <header>
   <div class="brand">

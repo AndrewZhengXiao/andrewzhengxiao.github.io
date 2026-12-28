@@ -2,11 +2,11 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="跟踪创业需求、买家证据、替代方案和每周验证计划。">
+<meta name="description" content="看懂想解决的问题、可能付款的人、已有证据，以及下一步怎样验证。">
 <meta name="theme-color" content="#12634e">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'sha256-OtrVr8rURDJc+EsQjskDiRWZv5hrNOH6XX3ed2axcEk='; script-src 'sha256-wiEFFv1cnIwQWJmx7P6YYfqaykXs7ysESdIK9leq03Y='">
-<title>创业需求圆桌</title><style>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'sha256-a2rf13+KmEQo4fBRMSMUhwhd+PTuaprFBAwhxYp6COE='; script-src 'sha256-XTrwglAYuG8GdLf5zdA2ZyxV4EZnrx5b+r2MfQrrWnk='">
+<title>批发调价后查错单 · 创业研究室</title><style>
 :root{--ink:#172f29;--muted:#53675f;--line:#d5ddd5;--green:#105c49;--tint:#eef5ef;--paper:#f8f8f3;
  --mono:ui-monospace,"SFMono-Regular",Consolas,monospace;--serif:"Songti SC","STSong","Noto Serif CJK SC",serif}
 *{box-sizing:border-box}
@@ -151,6 +151,226 @@ html:not(.active) .workspace{display:block}
   .run[hidden]{display:none}
   .steps,.review,.source{-moz-column-break-inside:avoid;break-inside:avoid}
 }
+
+/* The same reading order is used in the public archive and the offline edition. */
+.guide{--g:#105f50;--deep:#143e36;--ink:#182f2b;--sub:#445e56;--stroke:#cad8d0;--rust:#a44424;--serif:"Songti SC",STSong,"Noto Serif CJK SC",serif;color:var(--ink);font-size:16px;line-height:1.78;text-align:left;overflow-wrap:anywhere}
+.guide *{box-sizing:border-box}
+.guide [hidden]{display:none!important}
+.guide :is(h1,h2,h3,h4,p,figure,dl,dt,dd,ul,li,blockquote){margin:0;padding:0;color:inherit;letter-spacing:normal}
+.guide :is(a,button){color:var(--g);font-size:14px;line-height:1.55;cursor:pointer;font-weight:650}
+.guide button{padding:0;background:none;border:0}
+.guide a{text-decoration-thickness:1px;text-underline-offset:4px}
+.guide a:hover,.guide button:hover{color:var(--rust);text-decoration:underline;text-underline-offset:4px}
+.guide a span{white-space:nowrap}
+.guide h1:after{content:none}
+.guide :is(h1,h2,h3,h4){text-wrap:pretty}
+.guide h2{font-size:clamp(23px,2.15vw,29px);line-height:1.38}
+.guide h3{font-size:19px;line-height:1.52}
+.guide p{color:var(--sub);text-wrap:pretty}
+.guide :is(.pitch,.first-line,.proof-grid,.walk,.idea-more){display:grid;align-items:start}
+.guide :is(.kicker,.pitch-buttons,.ticket-head,.difference,.section-title,.say,.switch-lang,.pick-tools,.filterbox,.guide-end,.origin>summary){display:flex;align-items:center;gap:14px}
+.guide .pitch{grid-template-columns:1.07fr 1fr;gap:6.5%;align-items:center;padding:40px 0 34px}
+.guide .kicker{font-size:13px;gap:10px;color:#526b61}
+.guide .kicker span{background:#d9eee3;border-radius:4px;padding:3px 9px;font-weight:700;color:#075642}
+.guide .kicker b{font-weight:650;color:var(--ink)}
+.guide .kicker i{display:block;background:#82968c;width:3px;height:3px;border-radius:50%}
+.guide h1{font:750 clamp(34px,3.72vw,50px)/1.3 var(--serif);letter-spacing:.015em;margin:14px 0 16px}
+.guide .pitch-body{font-size:clamp(16px,1.32vw,18px);color:#233f38}
+.guide .offer{margin-top:10px;font-size:16px}
+.guide .offer strong{color:var(--g);margin-right:10px}
+.guide .pitch-buttons{margin-top:23px;gap:23px}
+.guide .pitch-buttons a{text-decoration:none;font-size:15px}
+.guide .ink-btn{background:var(--g);color:white;border:1px solid var(--g);padding:11px 20px;border-radius:7px;display:inline-flex;gap:20px;align-items:center;justify-content:center}
+.guide .ink-btn:hover{color:white;background:#164839}
+.guide .pitch-buttons a span{font-size:17px;line-height:1}
+.guide .example{padding:33px 10% 42px;border-radius:14px;background-color:#114c42;background-image:radial-gradient(#c7ebd83b 1px,transparent 1px);background-size:14px 14px;box-shadow:inset 0 1px 0 #102c2138}
+.guide .ticket{position:relative;padding:24px 8% 17px;background:#fffefa;box-shadow:0 10px 25px #0b251f4d;border-radius:4px 4px 0 0;font-variant-numeric:tabular-nums}
+.guide .ticket:after{content:"";position:absolute;bottom:-9px;left:0;right:0;height:10px;background:linear-gradient(135deg,#fffefa 49%,transparent 51%) 0 0/18px 100%,linear-gradient(225deg,#fffefa 49%,transparent 51%) 0 0/18px 100%}
+.guide .ticket-head{justify-content:space-between;gap:6px}
+.guide .ticket-head strong{letter-spacing:.065em;font-size:20px}
+.guide .ticket-head span{font-size:12px;background:#fbefe0;color:#8d471e;padding:3px 7px;font-weight:600;border-radius:3px}
+.guide .ticket-formula{font-size:14px;padding:5px 0 15px;margin-bottom:9px;border-bottom:1px dashed #a4b6ae;color:var(--sub)}
+.guide .ticket-formula span{white-space:nowrap}
+.guide .sums{display:grid;grid-template-columns:1.32fr 1fr .73fr;align-items:baseline;gap:7px;font-size:15px}
+.guide .sums dt{font-weight:550}
+.guide .sums dd{font:500 14px/1.6 ui-monospace,Consolas,monospace;text-align:right;color:#516862;white-space:nowrap}
+.guide .sums dd:nth-of-type(even){font:700 19px/1.6 ui-monospace,Consolas,monospace;color:var(--ink)}
+.guide .sums dd:nth-of-type(2){color:var(--g)}
+.guide .difference{border-top:1px dashed #a4b6ae;justify-content:space-between;margin-top:14px;padding-top:11px;color:var(--rust);font-size:16px}
+.guide .difference b{font:700 32px/1.3 ui-monospace,monospace;letter-spacing:-.04em}
+.guide .ticket figcaption{color:var(--sub);font-size:13px;margin-top:3px}
+.guide .first-line{align-items:center;grid-template-columns:auto 1fr auto;gap:19px;background:#e5f0e8;border-radius:10px;padding:22px 27px}
+.guide .first-line h2{font-size:16px;margin-bottom:4px;color:var(--g)}
+.guide .first-line p{font-size:17px;color:var(--ink);font-weight:550;margin-left:-.4em}
+.guide .talk-icon{display:grid;place-items:center;background:#fff;color:var(--g);height:46px;width:46px;border-radius:50%}
+.guide .copy-line{padding:8px 14px;background:#ffffffb3;border:1px solid #a6c3b3;border-radius:6px;white-space:nowrap;font-weight:600}
+.guide .chapter{padding:44px 0 42px;scroll-margin-top:0}
+.guide .chapter+.chapter{border-top:1px solid #a9bdb2}
+.guide .section-title{align-items:center;margin-bottom:25px}
+.guide .part{font:600 14px/1.1 ui-monospace,monospace;padding:7px 9px;background:var(--deep);color:#f7faf4;border-radius:4px;letter-spacing:.04em}
+.guide .proof-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.guide .proof-grid>div{padding:0 28px;border-left:1px solid var(--stroke);height:100%;display:flex;flex-direction:column;align-items:start}
+.guide .proof-grid>div:first-child{padding-left:0;border-left:0}
+.guide .proof-grid>div:last-child{padding-right:0}
+.guide .proof-grid p{margin-top:10px;font-size:15px}
+.guide .proof-grid .caveat{color:#293f37;font-weight:530;margin-bottom:13px}
+.guide .proof-grid .ref-line{display:flex;flex-wrap:wrap;gap:6px 15px;margin-top:auto}
+.guide .proof-grid a{font-size:13px}
+.guide .walk{grid-template-columns:minmax(200px,29%) minmax(0,1fr);gap:7%;padding:29px 0;border-top:1px solid var(--stroke)}
+.guide .walk+.walk{border-top-style:dashed;border-color:#b1c4b9}
+.guide .walk:last-child{padding-bottom:0}
+.guide .walk-head>span{display:block;color:var(--g);font-size:13px;font-weight:700;margin-bottom:7px;letter-spacing:.06em}
+.guide .walk-head h3{font-size:22px;line-height:1.42}
+.guide .walk-head p{font-size:15px;margin-top:10px}
+.guide .walk-head :is(a,button){display:inline-block;margin-top:10px}
+.guide .walk-body{min-width:0}
+.guide .say{justify-content:space-between}
+.guide .switch-lang,.guide .filterbox{gap:4px;flex-wrap:wrap}
+.guide .switch-lang button,.guide .filterbox button{color:var(--sub);padding:7px 14px;background:transparent;border-radius:5px}
+.guide button[aria-pressed=true]{background:#205143;color:white;text-decoration:none}
+.guide .script{background:#fff;padding:24px 26px;border-left:3px solid var(--g);border-radius:0 8px 8px 0;margin:13px 0 0;font-size:18px;color:var(--ink);line-height:1.85}
+.guide .replies>div{display:grid;grid-template-columns:34% minmax(0,1fr);gap:18px;align-items:baseline}
+.guide .replies>div+div{margin-top:18px}
+.guide .replies h4{font-size:15px;color:var(--deep)}
+.guide .replies p,.guide .trial p{font-size:15px}
+.guide .trial p+p{margin-top:13px}
+.guide .trial b,.guide .idea-more p b{color:var(--ink);margin-right:12px}
+.guide .exception{border-radius:4px;padding:12px 15px;background:#f5ebdb;margin-top:16px;font-size:14px;color:#70421b}
+.guide .trial button{margin-top:18px}
+.guide .guide-note{font-size:15px;margin:-12px 0 20px}
+.guide .pick-tools{margin-bottom:20px}
+.guide .pick-tools label{margin-left:auto;width:min(34%,320px)}
+.guide input[type=search]{border:1px solid #c1d1c7;border-radius:6px;width:100%;padding:10px 14px;margin:0;background:#fff;font-size:15px;line-height:1.5;color:var(--ink)}
+.guide output{font:600 13px ui-monospace,monospace;color:var(--sub);white-space:nowrap}
+.guide .filterbox span{font:500 12px ui-monospace,monospace;margin-left:3px}
+.guide .compare-labels,.guide .idea>summary{display:grid;align-items:baseline;grid-template-columns:1.08fr .95fr 1.45fr 1.45fr 20px;gap:25px;padding:18px 20px}
+.guide .compare-labels{background:#e8eee7;color:var(--sub);font-size:14px;padding-block:11px;border-radius:7px 7px 0 0}
+.guide details{border-top:0}
+.guide .idea{border-bottom:1px solid var(--stroke)}
+.guide summary{list-style:none;cursor:pointer}
+.guide summary::-webkit-details-marker{display:none}
+.guide .idea>summary:hover,.guide .idea[open]>summary{background:#f1f5ed}
+.guide .idea>summary span{font-size:15px;display:block;background:none;border-radius:0;color:var(--sub);padding:0;font-weight:400}
+.guide .idea>summary small{display:none}
+.guide .br-topic strong{display:block;font-size:16px;color:var(--ink);font-weight:700}
+.guide .br-topic em{display:inline-block;margin-top:8px;padding:2px 9px;background:#eaece9;border-radius:4px;font-weight:650;font-size:12px;letter-spacing:0}
+.guide [data-status="试访"] em{background:#dbefe1;color:var(--g)}
+.guide [data-status="待查"] em{background:#f4e9d8;color:#795021}
+.guide summary:after{content:"＋";color:var(--g);font-size:20px;margin-left:auto}
+.guide details[open]>summary:after{content:"−"}
+.guide .idea-more{grid-template-columns:1fr 1fr;gap:24px 6%;background:#fff;padding:25px}
+.guide .idea-more p{margin-top:10px;font-size:15px}
+.guide .citations{grid-column:1/-1;border-top:1px solid var(--stroke);padding-top:18px}
+.guide .citations ul{display:grid;grid-template-columns:1fr 1fr;list-style:none;gap:16px 5%;margin-top:14px}
+.guide .citations li{min-width:0}
+.guide .citations small,.guide .citations q{display:block;font-size:13px;color:var(--sub);margin-top:4px}
+.guide .citations q{font-family:Georgia,serif;font-size:15px}
+.guide .origin{margin-top:22px;color:var(--sub);font-size:14px}
+.guide .origin>summary{font-size:15px;font-weight:650;padding:12px 0;color:var(--g)}
+.guide .origin p{margin-bottom:9px;max-width:920px}
+.guide .guide-end{border-top:1px solid var(--stroke);margin-top:18px;padding-top:19px;justify-content:space-between;font-size:13px;color:var(--sub)}
+.guide .no-match{padding:25px 0;text-align:center}
+.guide .guide-toast{position:fixed;z-index:20;bottom:22px;left:50%;transform:translateX(-50%);width:-moz-max-content;width:max-content;max-width:88vw;background:#173e34;color:white;border-radius:8px;padding:10px 20px;box-shadow:0 4px 12px #0b291938}
+.guide:not(.js) :is(.copy-line,.say,.pick-tools){display:none}
+@media(max-width:1040px){
+ .guide .pitch{gap:4%;grid-template-columns:1.03fr 1fr}
+ .guide .example{padding:28px 7% 36px}
+ .guide .ticket{padding:20px 6%}
+ .guide .sums{font-size:14px}
+ .guide .sums dd{font-size:13px}
+ .guide .first-line{padding:20px;gap:14px}
+ .guide .proof-grid>div{padding:0 18px}
+ .guide .walk{gap:4%}
+ .guide .idea>summary,.guide .compare-labels{gap:14px;padding-inline:10px}
+}
+@media(max-width:800px){
+ .guide .pitch{grid-template-columns:1fr;gap:20px;padding:24px 0 16px}
+ .guide .pitch-copy{display:grid;grid-template-columns:minmax(0,1fr)}
+ .guide .example{padding:25px max(6%,(100% - 430px)/2) 32px}
+ .guide .sums{gap:4px 6px;font-size:15px}
+ .guide .first-line{grid-template-columns:1fr auto;gap:6px 14px;align-items:start}
+ .guide .talk-icon,.guide .compare-labels{display:none}
+ .guide .first-line>div:nth-child(2){grid-column:1/-1}
+ .guide .first-line p{margin-left:0;font-size:16px}
+ .guide .copy-line{font-size:13px;padding:6px 10px}
+ .guide .proof-grid,.guide .walk,.guide .idea-more,.guide .citations ul{grid-template-columns:1fr;gap:16px}
+ .guide .proof-grid>div{border:0;padding:0;height:auto}
+ .guide .proof-grid>div+div{border-top:1px solid var(--stroke);padding-top:18px}
+ .guide .proof-grid p,.guide .proof-grid .caveat{margin-top:6px;margin-bottom:0}
+ .guide .proof-grid .ref-line{margin-top:6px}
+ .guide .walk{padding:22px 0}
+ .guide .walk-head p{margin-top:6px}
+ .guide .walk-head h3{font-size:19px}
+ .guide .walk-head br{display:none}
+ .guide .script{padding:16px 18px;font-size:16px}
+ .guide .chapter{padding:30px 0}
+ .guide .section-title{gap:12px;margin-bottom:18px}
+ .guide .replies>div{display:block}
+ .guide .replies p{margin-top:4px}
+ .guide .idea>summary{display:flex;flex-direction:column;align-items:stretch;gap:6px;position:relative;padding:15px 2px}
+ .guide .br-topic strong{display:inline}
+ .guide .br-topic em{margin:0 0 0 8px;vertical-align:2px}
+ .guide .idea>summary span.br-topic{display:block;padding-right:25px;margin-bottom:3px}
+ .guide .idea>summary span:not(.br-topic){display:grid;grid-template-columns:4.3em 1fr;font-size:14px;gap:9px}
+ .guide .idea>summary small{display:block;color:var(--g);font-size:13px;font-weight:650}
+ .guide .idea>summary:after{position:absolute;top:15px;right:5px}
+ .guide .idea-more{padding:15px}.guide .idea-more h3{font-size:17px}
+ .guide .pick-tools{flex-wrap:wrap;gap:8px}
+ .guide .pick-tools label{order:3;width:100%}
+ .guide output{margin-left:auto}
+ .guide input[type=search]{font-size:16px}
+ .guide .filterbox button{padding:7px 8px;font-size:13px}
+ .guide .filterbox span{margin-left:0}
+ .guide .guide-note{font-size:14px;margin:-4px 0 12px}
+}
+@media(max-width:520px){
+ .guide .pitch{padding:18px 0 14px;gap:15px}
+ .guide h1{font-size:clamp(27px,7.9vw,35px);line-height:1.27;margin:10px 0}
+ .guide .kicker{font-size:12px;gap:7px}
+ .guide .kicker span{padding:2px 7px}
+ .guide .pitch-body,.guide .offer,.guide .first-line p{font-size:15px;line-height:1.65}
+ .guide .offer{margin-top:6px}
+ .guide .pitch-buttons{margin-top:12px;gap:17px}
+ .guide .pitch-buttons a{font-size:14px}
+ .guide .ink-btn{padding:8px 15px;gap:13px}
+ .guide .example{padding:15px 5.5% 22px;border-radius:9px}
+ .guide .ticket{padding:12px 6% 6px}
+ .guide .ticket-head strong{font-size:16px}.guide .ticket-head span{font-size:11px}
+ .guide .ticket-formula{font-size:13px;padding:2px 0 6px;margin-bottom:4px}
+ .guide .sums{font-size:14px;gap:1px 5px}
+ .guide .sums dd{font-size:13px}
+ .guide .sums dd:nth-of-type(even){font-size:16px}
+ .guide .difference{margin-top:6px;padding-top:5px;font-size:14px}
+ .guide .difference b{font-size:24px}
+ .guide .ticket figcaption{font-size:12px;margin:0}
+ .guide .first-line{padding:14px 15px;gap:9px}
+ .guide .first-line h2{font-size:15px}
+ .guide h2{font-size:21px}
+ .guide .part{font-size:12px;padding:6px}
+ .guide .section-title{gap:8px}
+ .guide h3{font-size:18px}
+}
+@media(max-width:360px){
+ .guide .sums{grid-template-columns:1.5fr 1fr .8fr;font-size:13px}
+ .guide .sums dd{font-size:12px}
+ .guide .sums dd:nth-of-type(even){font-size:15px}
+ .guide .ticket-formula{font-size:12px}
+ .guide .filterbox button{padding:7px 6px}
+ .guide .ticket-head span{padding:2px 4px}
+ .guide .pitch-buttons a{font-size:13px}
+}
+@media print{
+ .guide :is(.pitch-buttons,.pick-tools,.copy-line,.say,.guide-end){display:none!important}
+ .guide .example{background:none;padding:15px;border:1px solid #ddd}
+ .guide :is(.pitch,.walk,.idea,.first-line,.proof-grid>div){-moz-column-break-inside:avoid;break-inside:avoid}
+}
+
+.guide .worth{display:grid;grid-template-columns:auto 1fr;gap:22px;padding:18px 22px;margin-top:24px;background:#f2ede1;border-radius:7px;font-size:15px}
+.guide .worth b{color:#79421f}.guide .worth p{color:#554430}
+.guide .pitch .pitch-buttons{gap:21px;flex-wrap:wrap}
+.guide .br-topic em{font-style:normal}
+@media(max-width:800px){.guide .worth{display:block;padding:15px 17px;margin-top:18px}.guide .worth p{margin-top:6px}.guide .pitch .pitch-buttons{gap:14px}}
+@media(max-width:360px){.guide .pitch .pitch-buttons{gap:11px}.guide .ink-btn{padding:8px 12px;gap:8px}.guide .ticket figcaption{font-size:11px}.guide .ticket-head strong{letter-spacing:0}}
 </style>
 </head><body>
 <header>
@@ -167,238 +387,141 @@ html:not(.active) .workspace{display:block}
     <select aria-label="切换圆桌日期"><option>2026-12-28 · 第 2 期</option><option>2026-12-28 · 第 1 期</option></select>
   </label>
 </header>
-<main><section class="run">
-      <div class="intro">
-        <div class="lede">
-          <div class="meta"><span class="issue">NO. 02</span> <time>2026-12-28</time>
-            <span class="divider"></span><span>研究复审</span>
-            <span class="divider"></span><span>4 项候选</span></div>
-          <h1>创业需求圆桌</h1><p>先问多店实施商，专价改动后，谁出钱核对订单与财务入账？只在两家独立买方能说明各自为相同结果花了多少钱、如何验收时，再做对照。储能复测留作备选。</p>
-        </div>
-        <svg class="route" viewBox="0 0 432 153" role="img" aria-label="找付款方，查能否拆购，对照自建">
-  <g fill="none" stroke="#377b69" stroke-width="1" opacity=".46"><path d="M0 40 Q42 88 74 64 C125 22 152 3 216 64 S313 146 358 64 Q401 8 432 7"/><path d="M0 44 Q42 84 74 64 C125 29 152 7 216 64 S313 139 358 64 Q401 12 432 13"/><path d="M0 48 Q42 80 74 64 C125 36 152 11 216 64 S313 132 358 64 Q401 16 432 19"/><path d="M0 52 Q42 76 74 64 C125 43 152 15 216 64 S313 125 358 64 Q401 20 432 25"/><path d="M0 56 Q42 72 74 64 C125 50 152 19 216 64 S313 118 358 64 Q401 24 432 31"/><path d="M0 60 Q42 68 74 64 C125 57 152 23 216 64 S313 111 358 64 Q401 28 432 37"/><path d="M0 64 Q42 64 74 64 C125 64 152 27 216 64 S313 104 358 64 Q401 32 432 43"/><path d="M0 68 Q42 60 74 64 C125 71 152 31 216 64 S313 97 358 64 Q401 36 432 49"/><path d="M0 72 Q42 56 74 64 C125 78 152 35 216 64 S313 90 358 64 Q401 40 432 55"/><path d="M0 76 Q42 52 74 64 C125 85 152 39 216 64 S313 83 358 64 Q401 44 432 61"/><path d="M0 80 Q42 48 74 64 C125 92 152 43 216 64 S313 76 358 64 Q401 48 432 67"/><path d="M0 84 Q42 44 74 64 C125 99 152 47 216 64 S313 69 358 64 Q401 52 432 73"/><path d="M0 88 Q42 40 74 64 C125 106 152 51 216 64 S313 62 358 64 Q401 56 432 79"/></g>
-  <g stroke="#a7bcb1" stroke-dasharray="2 4"><path d="M74 2V114M216 2V114M358 2V114"/></g>
-  <g stroke="#f8f8f3" stroke-width="5" fill="#125846">
-    <circle cx="74" cy="64" r="25"/><circle cx="216" cy="64" r="25"/>
-    <circle cx="358" cy="64" r="25" fill="#a9562b"/>
-  </g>
-  <g fill="none" stroke="white" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
-    <circle cx="71" cy="59" r="4"/><path d="M63 72q1-7 8-7t8 7M80 59h5m-2.5-2.5v5"/>
-    <path d="M205 64h5q5 0 5-6h11m-3-3 3 3-3 3M210 64q5 0 5 6h11m-3-3 3 3-3 3"/>
-    <path d="M348 68v-9h7v9zm13 0V55h7v13zm-15 5h24"/>
-  </g>
-  <g text-anchor="middle" fill="#214239" font-size="16" font-weight="650">
-    <text x="74" y="134">找付款方</text><text x="216" y="134">查能否拆购</text>
-    <text x="358" y="134">对照自建</text>
-  </g>
-</svg>
+<main><section class="run editorial"><div class="guide" id="start">
+  <div class="pitch">
+    <div class="pitch-copy">
+      <div class="kicker"><span>优先验证</span><b>批发电商</b><i></i>付费意愿未知</div>
+      <h1>帮网店找出调价后<br>仍按旧价算的订单</h1>
+      <p class="pitch-body">批发商给老客户降了价，网店和财务系统却可能一起用旧价。等客户收到错账单才发现，就得逐笔改账，甚至退款。</p>
+      <p class="offer"><strong>想卖的服务</strong>拿商家批准的新价表核对首批订单，交一张清单，标出多算、少算和缺资料的订单。</p>
+      <div class="pitch-buttons"><a class="ink-btn" href="#check">怎么验证 <span aria-hidden="true">↓</span></a><a href="#why">为什么先查</a><a href="#compare">对比四项 <span aria-hidden="true">↘</span></a></div>
+    </div>
+    <div class="example">
+      <figure class="ticket">
+        <div class="ticket-head"><strong>订单核价单</strong><span>虚构示例 · 未实际交易</span></div>
+        <div class="ticket-formula">同一笔订单　5 件　<span>原价 £20 → 新价 £18</span></div>
+        <dl class="sums">
+          <dt>按批准价表计算</dt><dd>5 × £18</dd><dd>£90</dd>
+          <dt>网店订单</dt><dd>5 × £20</dd><dd>£100</dd>
+          <dt>财务系统入账</dt><dd>5 × £20</dd><dd>£100</dd>
+        </dl>
+        <div class="difference"><strong>这笔订单多算了</strong><b>£10</b></div>
+        <figcaption>两个系统都记了 £100，同一笔差额只算一次。</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="first-line">
+    <div class="talk-icon" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 4h18v13H10l-5 4v-4H3Z"/><path d="M7 9h10M7 13h6"/></svg></div>
+    <div><h2>先从公开目录找建站团队，问上次谁付钱</h2><p>“上次改批发价后，谁核对了第一张订单？是自己做、包在维护费里，还是另付了钱？”</p></div>
+    <button class="copy-line" data-copy="first">复制这句话</button>
+  </div>
+  <section class="chapter" id="why">
+    <div class="section-title"><div class="part">01</div><h2>为什么先查这件事？</h2></div>
+    <div class="proof-grid">
+      <div><h3>商户报告过价格错误</h3><p>一位商户说，在德国测试时没问题，拓展到欧洲其他地区后，不同税率下反复出现净价错误，最后卸载了应用。</p><p class="caveat">这条评价没有提到上面的旧价错单，也没证明商户愿意另付核查费。</p><div class="ref-line"><a href="https://apps.shopify.com/b2b-solution-custom-pricing/reviews?ratings%5B%5D=2#review-1844522" target="_blank" rel="noopener noreferrer">商户评价原文 <span aria-hidden="true">↗</span></a></div></div>
+      <div><h3>现成工具可能已经够用</h3><p>网店平台 Shopify 教商家测试结账。批发插件 SparkLayer 也能试下草稿单、批量算价。服务商还可以让 AI 写检查脚本。</p><p class="caveat">要查的是做完这些以后，正式订单还有没有人手动改账。</p><div class="ref-line"><a href="https://help.shopify.com/en/manual/b2b/getting-started/testing" target="_blank" rel="noopener noreferrer">平台自测指南 <span aria-hidden="true">↗</span></a> <a href="https://docs.sparklayer.io/help/get-started/launching" target="_blank" rel="noopener noreferrer">草稿测试指南 <span aria-hidden="true">↗</span></a></div></div>
+      <div><h3>有明确的访谈入口</h3><p>公开目录能找到做批发网店的团队。储能行业已有采购案例，但要先弄清谁能提供计量记录、谁承担检测责任。</p><p class="caveat">先问服务商，再沿着付款记录找买家。两者可能是不同公司。</p><div class="ref-line"><a href="https://www.sparklayer.io/integrations/agency-partners/" target="_blank" rel="noopener noreferrer">服务商目录 <span aria-hidden="true">↗</span></a> <a href="https://www.accure.net/news/econergy-selects-accure-in-five-year-agreement" target="_blank" rel="noopener noreferrer">储能合作公告 <span aria-hidden="true">↗</span></a></div></div>
+    </div>
+    <div class="worth"><b>什么情况下值得付钱？</b><p>如果一处改价会让几十张账单都得重开，提前查出一次错误就可能省下不少返工。要是内置工具已经能查出，或改一次只要两分钟，这项服务就很难卖。先问上次实际改了几张、花了多久、谁承担成本。</p></div>
+  </section>
+  <section class="chapter" id="check">
+    <div class="section-title"><div class="part">02</div><h2>怎么验证有人愿意买？</h2></div>
+    <div class="walk">
+      <div class="walk-head"><span>先找经手人</span><h3>找 6 家服务商，<br>问上一次调价</h3><p>两人各花 3 小时，各找 3 家。目标是听到一件已发生的事。第一封消息不用索取订单或账号。</p><a href="https://www.sparklayer.io/integrations/agency-partners/" target="_blank" rel="noopener noreferrer">去伙伴目录找人 <span aria-hidden="true">↗</span></a></div>
+      <div class="walk-body">
+        <div class="say"><div class="switch-lang" role="group" aria-label="访谈话术语言"><button data-lang="zh" aria-pressed="true">中文</button><button data-lang="en" aria-pressed="false">English</button></div><button class="copy-line" data-copy="script">复制话术</button></div>
+        <p class="script" lang="zh">上次替批发客户改价后，你们怎么确认第一张正式订单记对了？后来有没有人改过金额？是自己处理、包在维护费里，还是另花钱请人处理？只说处理方式就行，无需提供订单或客户资料。</p>
+        <p class="script" lang="en">After the last wholesale price change, how did your team check the first order posted to the accounting system? Did anyone need to correct the amount? Was that handled in-house, covered by ongoing support, or paid for separately? A brief description is enough. No order or customer details needed.</p>
       </div>
-      <div class="workspace">
-        <aside>
-          <div class="controls">
-            <div class="caption"><b>候选目录</b><output aria-live="polite"></output></div>
-            <label class="search">
-              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor"
-                stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/>
-                <path d="M12 12l5 5"/></svg>
-              <input type="search" placeholder="搜索需求、买家或证据" aria-label="搜索本期报告">
-            </label>
-            <div class="filters" role="group" aria-label="按判断筛选"><button type="button" data-filter="">全部<span>4</span></button><button type="button" data-filter="试访">试访<span>1</span></button><button type="button" data-filter="待查">待查<span>1</span></button><button type="button" data-filter="搁置">搁置<span>2</span></button></div>
-            <div class="choices" role="group" aria-label="选择候选"><button type="button" class="option" aria-controls="report-2-1" data-status="试访"><span class="minirow"><span class="index">01</span><span class="badge green">试访</span></span><strong>多店专价变更后，谁核对最终入账？</strong></button><button type="button" class="option" aria-controls="report-2-2" data-status="待查"><span class="minirow"><span class="index">02</span><span class="badge yellow">待查</span></span><strong>储能复测，谁愿意另付一次检查费？</strong></button><button type="button" class="option" aria-controls="report-2-3" data-status="搁置"><span class="minirow"><span class="index">03</span><span class="badge grey">搁置</span></span><strong>单次语音转接复验能重复出售吗？</strong></button><button type="button" class="option" aria-controls="report-2-4" data-status="搁置"><span class="minirow"><span class="index">04</span><span class="badge grey">搁置</span></span><strong>Jira 的批量变更还缺哪一道审批？</strong></button></div>
-          </div>
-          <details class="method"><summary>评审与检索记录</summary>
-            <dl><dt>采购评审</dt><dd>谁批准付款，原合同能否拆出预算</dd><dt>产品评审</dt><dd>换客户还能否复用，企业自建能做到哪一步</dd><dt>经营评审</dt><dd>按付费合同核算增长和交付工时</dd><dt>来源</dt><dd>公开资料与历史样本复核。三个评审视角由 GPT 同体系独立提出，再交换反例、统一裁决。本期没有新客户访谈、试单或续费记录。</dd>
-            <dt>期号</dt><dd>review-05</dd></dl>
-            <b>检索词</b><ul><li>Shopify B2B test orders</li><li>ERP 订单净价</li><li>multi-store delivery</li><li>BESS acceptance</li><li>voice regression</li><li>Jira bulk changes</li></ul>
-          </details>
-        </aside>
-        <div class="content"><article id="report-2-1" tabindex="-1" aria-labelledby="title-2-1">
-      <div class="meta"><span class="index">01</span><span class="badge green">试访</span>
-        <span>采购评审 提案</span></div>
-      <h2 id="title-2-1">多店专价变更后，谁核对最终入账？</h2>
-      <p class="buyer"><b>买方</b>承接多个 Shopify B2B 店铺的交付负责人</p>
-      <div class="judgment"><h3>本轮判断</h3><p>优先找能回顾上一批上线的人。先查谁承担返工、哪笔费用能拆出来，再看多个店能否共用一套检查。尚未找到愿意独立购买这项服务的证据。</p></div>
-      <dl>
-        <dt>具体痛点</dt><dd>同一商品在企业客户、地点或市场变更后，专价、折扣和税额可能不同。要从约定价格追到订单行，再与财务系统里的净额对照。</dd>
-        <dt>关键质疑</dt><dd>商户可能已经把对账放在维保合同内。即使出了差错，实施商也可能自行修正，不会另买服务。</dd>
-        <dt>AI 替代风险</dt><dd>Shopify 教客户自测结账，SparkLayer 支持草稿测试和批量算价。实施商可自己接接口。若两边沿用同一份错误价表，结果相符也无法证明价格正确。</dd>
-        <dt>判断变化</dt><dd>上轮按行业广泛找采购记录。这次集中找同一类交付负责人。一个实施商管十家店，若只由它付款，只计一个买家。</dd>
-      </dl>
-      <div class="steps">
-        <section><h3>下一步试验</h3><p>请负责人回顾一次调价。草稿正常后，首张正式订单进 ERP 时还需改动吗？若有可拆支出，再找第二家独立买方。取得报价反馈、下一次任务日期与授权后，在买方本地对照独立批准的价表、订单和财务记录。</p></section>
-        <section><h3>停止条件</h3><p>两位对口人均确认由原厂包办、无另外预算，先停这类提案。无人回复只说明接触方式尚未验证。若每店都要重写规则，放弃批量交付的假设。</p></section>
+    </div>
+    <div class="walk">
+      <div class="walk-head"><span>根据回答追问</span><h3>找出谁付钱，<br>能否单独采购</h3><p>返工说明麻烦存在。要问换人做能少付多少，或者谁能另批一笔钱。</p></div>
+      <div class="walk-body replies">
+        <div><h4>“我们花钱请人核过。”</h4><p>问核了哪批、付给谁、多少钱、下次何时再做。只记核价那一项。再找第二家独立付款的公司。</p></div>
+        <div><h4>“商家另外付了钱。”</h4><p>转问出钱的商家，确认买的是核价、改程序还是别的服务。同一笔费用只记一次。</p></div>
+        <div><h4>“我们自己修，或维护费已含。”</h4><p>问能否把核价费单独拿出来。两家独立买方都确认不能、也没新预算，就暂停这个方向。</p></div>
+        <div><h4>没人回复，或只找到销售</h4><p>等 5 个当地工作日，最多跟进一次。仍找不到经手人就换渠道，不能据此判断没有需求。</p></div>
       </div>
-      <details><summary>交叉质疑 <span>2</span></summary><div class="review">
-      <div class="review-top"><b>产品评审</b><span class="badge yellow">待查</span></div>
-      <p>商户的公开差评只能说明有人遇过问题。哪一步真会漏过已有检查？</p>
-      <p class="note"><b>核查</b>　请买家在本地复现一次前台正确、入账仍须返工的例子，并对照当前版本。</p>
-    </div><div class="review">
-      <div class="review-top"><b>经营评审</b><span class="badge green">试访</span></div>
-      <p>统一开票能少签合同，却未必能节省逐店实施时间。</p>
-      <p class="note"><b>核查</b>　分别记录第一次接入、增加一家店、再次上线的工时。追问撤掉外部维护后还能否自行通过。</p>
-    </div><div class="review"><h3>提案方复答 · 采购评审</h3><p>保留访谈，先测采购和交付是否能成批进行。若实施商只是转述商户支出，回到实际买家重新计数。</p></div></details>
-      <details><summary>原文与反证 <span>6</span></summary>
-        <p class="note">引文可回到来源核查。片段匹配不保证结论成立，报价、意向和团队实收须分开记录。</p>
-        <div class="source">
-      <div class="meta"><span class="badge green">支持</span><span>单一商户自述，未核实当前版本</span>
-        <span>S1</span></div>
-      <strong><a href="https://apps.shopify.com/b2b-solution-custom-pricing/reviews?ratings%5B%5D=2#review-1844522" target="_blank" rel="noopener noreferrer">BSS B2B 用户自述 · 欧洲不同税率 <span aria-hidden="true">↗</span></a></strong>
-      <blockquote>issues with calculating the net price</blockquote>
-      <p class="note">公开材料　2026-12-28 核查</p>
-    </div><div class="source">
-      <div class="meta"><span class="badge pink">反证</span><span>平台自测指南</span>
-        <span>S2</span></div>
-      <strong><a href="https://help.shopify.com/en/manual/b2b/getting-started/testing" target="_blank" rel="noopener noreferrer">Shopify · 测试 B2B 设置 <span aria-hidden="true">↗</span></a></strong>
-      <blockquote>Confirm that the cart and checkout display the expected price</blockquote>
-      <p class="note">公开材料　2026-12-28 核查</p>
-    </div><div class="source">
-      <div class="meta"><span class="badge pink">反证</span><span>原厂自测</span>
-        <span>S3</span></div>
-      <strong><a href="https://docs.sparklayer.io/help/get-started/launching" target="_blank" rel="noopener noreferrer">SparkLayer · 上线前草稿测试 <span aria-hidden="true">↗</span></a></strong>
-      <blockquote>The test order appears as a draft in Shopify</blockquote>
-      <p class="note">公开材料　2026-12-28 核查</p>
-    </div><div class="source">
-      <div class="meta"><span class="badge pink">反证</span><span>开发者文档</span>
-        <span>S4</span></div>
-      <strong><a href="https://docs.sparklayer.io/developers/api/pricing/calculate-pricing" target="_blank" rel="noopener noreferrer">SparkLayer · 净价接口 <span aria-hidden="true">↗</span></a></strong>
-      <blockquote>The first list that has prices for the SKU wins</blockquote>
-      <p class="note">公开材料　2026-12-28 核查</p>
-    </div><div class="source">
-      <div class="meta"><span class="badge grey">背景</span><span>潜在接触渠道</span>
-        <span>S5</span></div>
-      <strong><a href="https://www.sparklayer.io/integrations/agency-partners/" target="_blank" rel="noopener noreferrer">SparkLayer · 实施伙伴目录 <span aria-hidden="true">↗</span></a></strong>
-      <blockquote>B2B eCommerce agency building Shopify Plus and BigCommerce stores</blockquote>
-      <p class="note">公开材料　2026-12-28 核查</p>
-    </div><div class="source">
-      <div class="meta"><span class="badge pink">反证</span><span>工具说明</span>
-        <span>S6</span></div>
-      <strong><a href="https://www.checklyhq.com/pricing/" target="_blank" rel="noopener noreferrer">Checkly · 已有自动化测试能力 <span aria-hidden="true">↗</span></a></strong>
-      <blockquote>Run your Playwright suite as production monitors</blockquote>
-      <p class="note">公开材料　2026-12-28 核查</p>
-    </div></details>
-      <footer>候选编号　P01<button type="button" class="back">返回候选目录 ↑</button></footer>
-    </article><article id="report-2-2" tabindex="-1" aria-labelledby="title-2-2">
-      <div class="meta"><span class="index">02</span><span class="badge yellow">待查</span>
-        <span>产品评审 提案</span></div>
-      <h2 id="title-2-2">储能复测，谁愿意另付一次检查费？</h2>
-      <p class="buyer"><b>买方</b>多项目储能集成商的售后或调试负责人</p>
-      <div class="judgment"><h3>本轮判断</h3><p>只在有实际复测支出、计量边界和使用权限时重开。公开市场存在独立检测报价，单凭报价还无法判断客户愿意把其中一道工序交给新团队。</p></div>
-      <dl>
-        <dt>具体痛点</dt><dd>电池管理系统的记录与并网点交付值可能不同。设备损耗、采样时刻和合同约定都会影响比较。</dd>
-        <dt>关键质疑</dt><dd>一次外购可能主要购买签字、保险和责任承担。剥离这些后，复算本身还有多少预算？</dd>
-        <dt>AI 替代风险</dt><dd>原厂和客户都有日志、现场权限和诊断工具。模型更强会降低写脚本的成本。两份来自同一仪表的数据相符，仍可能同时偏离真实值。</dd>
-        <dt>判断变化</dt><dd>暂停向大型独立工程机构推销分包。优先了解上一次质保之外，谁为重测买了单。</dd>
-      </dl>
-      <div class="steps">
-        <section><h3>下一步试验</h3><p>拿到买方许可后，先核验合同测量点、独立计量记录、重测发票与下一次事件。日志留在客户环境，授权范围外只讨论流程。</p></section>
-        <section><h3>停止条件</h3><p>没有独立参照却要求证明实物真伪，或必须由指定机构签章，停止。原厂全包且无额外预算，同样停止。</p></section>
+    </div>
+    <div class="walk">
+      <div class="walk-head"><span>最后才试做</span><h3>让买家用同一批订单<br>比较两种办法</h3><p>一家服务商替十家店统一付款，仍然只算一个买家。两个买家必须能各自决定是否掏钱。</p></div>
+      <div class="walk-body trial">
+        <p><b>何时动手</b>两家买方都能单独拨出核价费。其中一家确认报价、日期、验收标准和资料使用权限，才安排试做。</p>
+        <p><b>怎么比</b>买家保留答案，在本地挑一笔正常订单、一笔异常订单。给两种办法同一份批准价表，分别用现有工具加 AI 和新办法独立核对。比较漏查、误报和耗时。现有办法同样准确、省时，又不用额外维护，就停。</p>
+        <p><b>怎样才算有进展</b>客户换一笔订单能自己复查，才说明办法可复用。收到首款只说明卖过一次。等同一买方下次调价再次付款，才算复购。</p>
+        <div class="exception">单客例外　只有一家先付费下单且明确授权，可用两人合计最多 2 小时交一页结果，暂不写定制程序。</div>
       </div>
-      <details><summary>交叉质疑 <span>2</span></summary><div class="review">
-      <div class="review-top"><b>采购评审</b><span class="badge yellow">待查</span></div>
-      <p>一整项验收合同能拆开买吗？</p>
-      <p class="note"><b>核查</b>　追问改由第二家做时能否扣减原费用，及谁批准数据使用。</p>
-    </div><div class="review">
-      <div class="review-top"><b>经营评审</b><span class="badge grey">搁置</span></div>
-      <p>一次大项目报价很可能不能复制到小项目。</p>
-      <p class="note"><b>核查</b>　按容量、交付范围和责任重新询价。</p>
-    </div><div class="review"><h3>提案方复答 · 产品评审</h3><p>先保存采购触发条件。出现有权限且能单独付款的实际项目后再排期。</p></div></details>
-      <details><summary>原文与反证 <span>2</span></summary>
-        <p class="note">引文可回到来源核查。片段匹配不保证结论成立，报价、意向和团队实收须分开记录。</p>
-        <div class="source">
-      <div class="meta"><span class="badge grey">背景</span><span>技术解释</span>
-        <span>B1</span></div>
-      <strong><a href="https://www.intertekcea.com/cea-blog/why-bess-performance-guarantees-are-more-complex-than-they-seem" target="_blank" rel="noopener noreferrer">Intertek CEA · 保证边界 <span aria-hidden="true">↗</span></a></strong>
-      <blockquote>after passing through the power conversion system, transformers, and site cabling</blockquote>
-      <p class="note">公开材料　2026-12-28 核查</p>
-    </div><div class="source">
-      <div class="meta"><span class="badge pink">反证</span><span>厂商公开未税报价</span>
-        <span>B2</span></div>
-      <strong><a href="https://www.volytica.com/solutions/bess-sat/" target="_blank" rel="noopener noreferrer">volytica · 独立现场验收服务 <span aria-hidden="true">↗</span></a></strong>
-      <blockquote>BASIC starts at €2,900 plus €10 per MWh</blockquote>
-      <p class="note">公开材料　2026-12-28 核查</p>
-    </div></details>
-      <footer>候选编号　P02<button type="button" class="back">返回候选目录 ↑</button></footer>
-    </article><article id="report-2-3" tabindex="-1" aria-labelledby="title-2-3">
-      <div class="meta"><span class="index">03</span><span class="badge grey">搁置</span>
-        <span>经营评审 提案</span></div>
-      <h2 id="title-2-3">单次语音转接复验能重复出售吗？</h2>
-      <p class="buyer"><b>买方</b>为多家服务商维护电话助手的实施团队</p>
-      <div class="judgment"><h3>本轮判断</h3><p>暂停单次复验。只有一次发布能复用到多个客户，并有权核对最终业务记录，才值得重查。</p></div>
-      <dl>
-        <dt>具体痛点</dt><dd>转接成功后仍可能出现漏单或重复建单。要确认客户最终收到的记录是否正确且唯一。</dd>
-        <dt>关键质疑</dt><dd>工具按分钟计费，实施商已有版本回归能力。额外报告能否改变发布决定？</dd>
-        <dt>AI 替代风险</dt><dd>模型生成通话、脚本和断言的成本正在下降。现有测试平台也支持按客户复跑，测试脚本容易由实施商自己维护。</dd>
-        <dt>判断变化</dt><dd>撤下家政语音单次测试，也不因其他行业客单高就直接移植。</dd>
-      </dl>
-      <div class="steps">
-        <section><h3>下一步试验</h3><p>仅在有共用版本的付费实施商提供平台检查通过却仍错单的授权样本时，比较现有工具和业务终态。</p></section>
-        <section><h3>停止条件</h3><p>没有合法回读权限，或每次都要逐户重搭接口，继续搁置。</p></section>
+    </div>
+  </section>
+  <section class="chapter" id="compare">
+    <div class="section-title"><div class="part">03</div><h2>四个方向，哪一个值得追？</h2></div>
+    <p class="guide-note">四项都还没有本团队的成交证据。展开任一行，查看怎么试、什么情况该停，以及原始资料。</p>
+    <div class="pick-tools">
+      <div class="filterbox" role="group" aria-label="按当前判断筛选"><button data-status="" aria-pressed="true">全部 <span>4</span></button><button data-status="试访" aria-pressed="false">先问 <span>1</span></button><button data-status="待查" aria-pressed="false">备选 <span>1</span></button><button data-status="搁置" aria-pressed="false">暂停 <span>2</span></button></div>
+      <label><input type="search" aria-label="搜索方向、买家和原文" placeholder="搜索方向、买家和原文"></label>
+      <output aria-live="polite"></output>
+    </div>
+    <div class="compare-labels" aria-hidden="true"><b>想提供的服务</b><b>谁可能出钱</b><b>为什么这样排</b><b>还缺什么证据</b></div>
+    <div class="lineup"><details class="idea" data-status="试访">
+      <summary>
+        <span class="br-topic"><strong>批发调价后查错单</strong><em>先问</em></span>
+        <span><small>潜在买方</small>维护多家网店的团队，或直接出钱的批发商</span>
+        <span><small>判断依据</small>容易找到负责调价的人，能先问现有检查漏掉了什么。</span>
+        <span><small>还缺什么</small>两家买方各自有一笔能单独用来核价的预算。</span>
+      </summary>
+      <div class="idea-more">
+        <div class="br-detail"><h3>按商家批准的价格检查首批订单</h3><p><b>遇到的麻烦</b>给批发客户的新价格可能只在部分系统生效。两处金额相同，也可能同时用了旧价。需要先核对客户、商品、包装、折扣、税和生效时间。</p><p><b>具体怎么试</b>请服务商回顾上次调价。问第一张正式订单进入企业管理系统（ERP）后是否改过金额，再追问谁付了钱。必须取得授权才能用真实材料。</p><p><b>客户能自己做吗</b>可以。厂家有自测指南，服务商也能让 AI 生成检查脚本。拿走工具以后，如果客户自己就能处理下一次变更，持续收费的理由很弱。</p><p><b>什么时候停</b>两位对口人均确认由原厂包办、无另外预算，先停这类提案。无人回复只说明接触方式尚未验证。若每店都要重写规则，放弃批量交付的假设。</p></div>
+        <div class="br-review"><h3>圆桌质疑</h3><p><b>产品评审</b>商户的公开差评只能说明有人遇过问题。哪一步真会漏过已有检查？ 请买家在本地复现一次前台正确、入账仍须返工的例子，并对照当前版本。</p><p><b>经营评审</b>统一开票能少签合同，却未必能节省逐店实施时间。 分别记录第一次接入、增加一家店、再次上线的工时。追问撤掉外部维护后还能否自行通过。</p>
+          <p><b>结论</b>保留访谈，先测采购和交付是否能成批进行。若实施商只是转述商户支出，回到实际买家重新计数。</p></div>
+        <div class="citations"><h3>原始资料与反证</h3><ul><li><strong><a href="https://apps.shopify.com/b2b-solution-custom-pricing/reviews?ratings%5B%5D=2#review-1844522" target="_blank" rel="noopener noreferrer">BSS B2B 用户自述 · 欧洲不同税率 <span aria-hidden="true">↗</span></a></strong><small>单一商户对另一款应用的评价，未核实当前版本</small><q lang="en">issues with calculating the net price</q></li><li><strong><a href="https://help.shopify.com/en/manual/b2b/getting-started/testing" target="_blank" rel="noopener noreferrer">Shopify · 测试 B2B 设置 <span aria-hidden="true">↗</span></a></strong><small>平台自测指南</small><q lang="en">Confirm that the cart and checkout display the expected price</q></li><li><strong><a href="https://docs.sparklayer.io/help/get-started/launching" target="_blank" rel="noopener noreferrer">SparkLayer · 上线前草稿测试 <span aria-hidden="true">↗</span></a></strong><small>原厂自测</small><q lang="en">The test order appears as a draft in Shopify</q></li><li><strong><a href="https://docs.sparklayer.io/developers/api/pricing/calculate-pricing" target="_blank" rel="noopener noreferrer">SparkLayer · 净价接口 <span aria-hidden="true">↗</span></a></strong><small>开发者文档</small><q lang="en">The first list that has prices for the SKU wins</q></li><li><strong><a href="https://www.sparklayer.io/integrations/agency-partners/" target="_blank" rel="noopener noreferrer">SparkLayer · 实施伙伴目录 <span aria-hidden="true">↗</span></a></strong><small>潜在接触渠道</small><q lang="en">B2B eCommerce agency building Shopify Plus and BigCommerce stores</q></li><li><strong><a href="https://www.checklyhq.com/pricing/" target="_blank" rel="noopener noreferrer">Checkly · 已有自动化测试能力 <span aria-hidden="true">↗</span></a></strong><small>工具说明</small><q lang="en">Run your Playwright suite as production monitors</q></li></ul></div>
       </div>
-      <details><summary>交叉质疑 <span>2</span></summary><div class="review">
-      <div class="review-top"><b>产品评审</b><span class="badge grey">搁置</span></div>
-      <p>按分钟的测试价能覆盖整套验收吗？</p>
-      <p class="note"><b>核查</b>　分别列出线路成本、业务写入核对与跨客户支持。</p>
-    </div><div class="review">
-      <div class="review-top"><b>采购评审</b><span class="badge yellow">待查</span></div>
-      <p>谁会为每次发布再付一笔？</p>
-      <p class="note"><b>核查</b>　查上一版实际额外支出和下次预算。</p>
-    </div><div class="review"><h3>提案方复答 · 经营评审</h3><p>工具定价不能直接与定制服务费比较。能把多客户验证合并成一次付费的证据仍然缺失。</p></div></details>
-      <details><summary>原文与反证 <span>2</span></summary>
-        <p class="note">引文可回到来源核查。片段匹配不保证结论成立，报价、意向和团队实收须分开记录。</p>
-        <div class="source">
-      <div class="meta"><span class="badge grey">背景</span><span>厂商公开标价</span>
-        <span>V1</span></div>
-      <strong><a href="https://www.cekura.ai/pricing" target="_blank" rel="noopener noreferrer">Cekura · 测试分钟计价 <span aria-hidden="true">↗</span></a></strong>
-      <blockquote>$0.25 per voice testing minute</blockquote>
-      <p class="note">公开材料　2026-12-28 核查</p>
-    </div><div class="source">
-      <div class="meta"><span class="badge pink">反证</span><span>代理商操作指南</span>
-        <span>V2</span></div>
-      <strong><a href="https://www.cekura.ai/blogs/ai-voice-agent-agency" target="_blank" rel="noopener noreferrer">Cekura · 多客户质量管理 <span aria-hidden="true">↗</span></a></strong>
-      <blockquote>A standing test suite that re-runs after every prompt edit, model swap, or tool change, per client.</blockquote>
-      <p class="note">公开材料　2026-12-28 核查</p>
-    </div></details>
-      <footer>候选编号　P03<button type="button" class="back">返回候选目录 ↑</button></footer>
-    </article><article id="report-2-4" tabindex="-1" aria-labelledby="title-2-4">
-      <div class="meta"><span class="index">04</span><span class="badge grey">搁置</span>
-        <span>产品评审 提案</span></div>
-      <h2 id="title-2-4">Jira 的批量变更还缺哪一道审批？</h2>
-      <p class="buyer"><b>买方</b>负责多个企业站点的管理员和治理负责人</p>
-      <div class="judgment"><h3>本轮判断</h3><p>暂停通用撤回工具。只保留有具体审批或审计要求，现有套件无法满足且客户愿意另付费的场景。</p></div>
-      <dl>
-        <dt>具体痛点</dt><dd>自动化或批量操作可能影响大量工作项。管理员既关心撤回，也需要知道谁批准、能恢复哪些字段。</dd>
-        <dt>关键质疑</dt><dd>已有插件支持预览、批准和撤回。高标价、安装量和评论都不能代表续费收入。</dd>
-        <dt>AI 替代风险</dt><dd>Agent 可写恢复脚本和差异报告。客户若已通过权限、备份与审批满足要求，独立插件很难收费。</dd>
-        <dt>判断变化</dt><dd>从搜索低星评价，改为核对上一次真实治理采购与未覆盖的要求。</dd>
-      </dl>
-      <div class="steps">
-        <section><h3>下一步试验</h3><p>若出现主动线索，先请管理员说明已买的产品、未满足的条款、实际撤回边界和续费时间。</p></section>
-        <section><h3>停止条件</h3><p>合规要求由原有套件覆盖，或只有个人兴趣且无预算，继续搁置。</p></section>
+    </details><details class="idea" data-status="待查">
+      <summary>
+        <span class="br-topic"><strong>查电站实测电量是否达到合同承诺</strong><em>备选</em></span>
+        <span><small>潜在买方</small>负责交付电站、承担复测费用的集成商</span>
+        <span><small>判断依据</small>已有企业外购监测服务。独立复测要先取得计量资料和合同许可。</span>
+        <span><small>还缺什么</small>一笔保修之外的复测费，以及可用的独立电表记录。</span>
+      </summary>
+      <div class="idea-more">
+        <div class="br-detail"><h3>储能电站交付时，电量为什么对不上？</h3><p><b>遇到的麻烦</b>电池管理系统的记录与并网点交付值可能不同。设备损耗、采样时刻和合同约定都会影响比较。</p><p><b>具体怎么试</b>先问上次是谁为重测付钱、保修包了什么、谁能批准检查。获准后，才核对合同约定的测量位置、时间段和独立电表记录。</p><p><b>客户能自己做吗</b>原厂和客户都有日志、现场权限和诊断工具。模型更强会降低写脚本的成本。两份来自同一仪表的数据相符，仍可能同时偏离真实值。</p><p><b>什么时候停</b>如果只拿到同一台设备的两份记录，无法核实真实电量。若需要指定机构签字，或厂商已包办且没有额外预算，也暂停。</p></div>
+        <div class="br-review"><h3>圆桌质疑</h3><p><b>采购评审</b>一整项验收合同能拆开买吗？ 追问改由第二家做时能否扣减原费用，及谁批准数据使用。</p><p><b>经营评审</b>一次大项目报价很可能不能复制到小项目。 按容量、交付范围和责任重新询价。</p>
+          <p><b>结论</b>先保存采购触发条件。出现有权限且能单独付款的实际项目后再排期。</p></div>
+        <div class="citations"><h3>原始资料与反证</h3><ul><li><strong><a href="https://www.intertekcea.com/cea-blog/why-bess-performance-guarantees-are-more-complex-than-they-seem" target="_blank" rel="noopener noreferrer">Intertek CEA · 保证边界 <span aria-hidden="true">↗</span></a></strong><small>技术解释</small><q lang="en">after passing through the power conversion system, transformers, and site cabling</q></li><li><strong><a href="https://www.volytica.com/solutions/bess-sat/" target="_blank" rel="noopener noreferrer">volytica · 独立现场验收服务 <span aria-hidden="true">↗</span></a></strong><small>厂商公开未税报价</small><q lang="en">BASIC starts at €2,900 plus €10 per MWh</q></li><li><strong><a href="https://www.accure.net/news/econergy-selects-accure-in-five-year-agreement" target="_blank" rel="noopener noreferrer">Econergy 选用 ACCURE 储能监测服务 <span aria-hidden="true">↗</span></a></strong><small>供应商披露五年合作，未见小额复测分包金额</small><q lang="en">five-year agreement</q></li></ul></div>
       </div>
-      <details><summary>交叉质疑 <span>2</span></summary><div class="review">
-      <div class="review-top"><b>经营评审</b><span class="badge grey">搁置</span></div>
-      <p>不同插件同样按席位收费，服务内容可比吗？</p>
-      <p class="note"><b>核查</b>　只比较同一席位档和同一治理要求。</p>
-    </div><div class="review">
-      <div class="review-top"><b>采购评审</b><span class="badge yellow">待查</span></div>
-      <p>低星评价能证明愿意换工具吗？</p>
-      <p class="note"><b>核查</b>　看真实换购和续费记录，保留满意客户反例。</p>
-    </div><div class="review"><h3>提案方复答 · 产品评审</h3><p>高价治理保留观察。出现付费缺口之前不开发。</p></div></details>
-      <details><summary>原文与反证 <span>1</span></summary>
-        <p class="note">引文可回到来源核查。片段匹配不保证结论成立，报价、意向和团队实收须分开记录。</p>
-        <div class="source">
-      <div class="meta"><span class="badge pink">反证</span><span>竞品功能</span>
-        <span>J1</span></div>
-      <strong><a href="https://marketplace.atlassian.com/apps/3444804642/bulk-change-guard-for-jira?tab=overview" target="_blank" rel="noopener noreferrer">Atlassian Marketplace · Bulk Change Guard <span aria-hidden="true">↗</span></a></strong>
-      <blockquote>Bulk edits you can preview, approve and undo</blockquote>
-      <p class="note">公开材料　2026-12-28 核查</p>
-    </div></details>
-      <footer>候选编号　P04<button type="button" class="back">返回候选目录 ↑</button></footer>
-    </article>
-          <p class="empty" hidden>没有符合条件的候选。<button type="button" class="reset">清除筛选</button></p>
-        </div>
+    </details><details class="idea" data-status="搁置">
+      <summary>
+        <span class="br-topic"><strong>查电话转接后有没有漏记预约</strong><em>暂停</em></span>
+        <span><small>潜在买方</small>给多家商户维护电话机器人的服务商</span>
+        <span><small>判断依据</small>平台已能批量测试转接。逐家检查订单，人工成本高。</span>
+        <span><small>还缺什么</small>转接测试通过却漏单的实例，以及整批付费的意愿。</span>
+      </summary>
+      <div class="idea-more">
+        <div class="br-detail"><h3>电话转接成功后，预约有没有被漏记或重复记？</h3><p><b>遇到的麻烦</b>转接成功后仍可能出现漏单或重复建单。要确认客户最终收到的记录是否正确且唯一。</p><p><b>具体怎么试</b>先找一次通话测试通过、预约系统里却没记录的经历。问谁核对、谁出钱、多个客户能否共用同一套测试。</p><p><b>客户能自己做吗</b>已有语音测试平台能反复回放测试。只有还能找到平台漏掉的业务错误，服务商才可能另外购买检查。</p><p><b>什么时候停</b>没有合法回读权限，或每次都要逐户重搭接口，继续搁置。</p></div>
+        <div class="br-review"><h3>圆桌质疑</h3><p><b>产品评审</b>按分钟的测试价能覆盖整套验收吗？ 分别列出线路成本、业务写入核对与跨客户支持。</p><p><b>采购评审</b>谁会为每次发布再付一笔？ 查上一版实际额外支出和下次预算。</p>
+          <p><b>结论</b>工具定价不能直接与定制服务费比较。能把多客户验证合并成一次付费的证据仍然缺失。</p></div>
+        <div class="citations"><h3>原始资料与反证</h3><ul><li><strong><a href="https://www.cekura.ai/pricing" target="_blank" rel="noopener noreferrer">Cekura · 测试分钟计价 <span aria-hidden="true">↗</span></a></strong><small>厂商公开标价</small><q lang="en">$0.25 per voice testing minute</q></li><li><strong><a href="https://www.cekura.ai/blogs/ai-voice-agent-agency" target="_blank" rel="noopener noreferrer">Cekura · 多客户质量管理 <span aria-hidden="true">↗</span></a></strong><small>代理商操作指南</small><q lang="en">A standing test suite that re-runs after every prompt edit, model swap, or tool change, per client.</q></li></ul></div>
       </div>
-    </section><section class="run">
+    </details><details class="idea" data-status="搁置">
+      <summary>
+        <span class="br-topic"><strong>防止批量改错工单，改错后能撤回</strong><em>暂停</em></span>
+        <span><small>潜在买方</small>为企业管理 Jira 工单系统的团队</span>
+        <span><small>判断依据</small>已有插件能预览、审批和撤回修改。重复做一套很难收费。</span>
+        <span><small>还缺什么</small>现有工具满足不了的审批要求和单独采购预算。</span>
+      </summary>
+      <div class="idea-more">
+        <div class="br-detail"><h3>一批工单被改错后，管理员缺哪种撤回能力？</h3><p><b>遇到的麻烦</b>一次批量修改能影响许多工单。管理员可能需要事先批准、事后追查，以及只撤回某几个字段。</p><p><b>具体怎么试</b>若出现主动线索，先请管理员说明已买的产品、未满足的条款、实际撤回边界和续费时间。</p><p><b>客户能自己做吗</b>Agent 可写恢复脚本和差异报告。客户若已通过权限、备份与审批满足要求，独立插件很难收费。</p><p><b>什么时候停</b>合规要求由原有套件覆盖，或只有个人兴趣且无预算，继续搁置。</p></div>
+        <div class="br-review"><h3>圆桌质疑</h3><p><b>经营评审</b>不同插件同样按席位收费，服务内容可比吗？ 只比较同一席位档和同一治理要求。</p><p><b>采购评审</b>低星评价能证明愿意换工具吗？ 看真实换购和续费记录，保留满意客户反例。</p>
+          <p><b>结论</b>高价治理保留观察。出现付费缺口之前不开发。</p></div>
+        <div class="citations"><h3>原始资料与反证</h3><ul><li><strong><a href="https://marketplace.atlassian.com/apps/3444804642/bulk-change-guard-for-jira?tab=overview" target="_blank" rel="noopener noreferrer">Atlassian Marketplace · Bulk Change Guard <span aria-hidden="true">↗</span></a></strong><small>竞品功能</small><q lang="en">Bulk edits you can preview, approve and undo</q></li></ul></div>
+      </div>
+    </details></div>
+    <div class="no-match" hidden>没有找到对应方向。<button>清除筛选</button></div>
+    <details class="origin"><summary>来源与圆桌方法</summary><p>公开资料与历史样本复核。三个评审视角由 GPT 同体系独立提出，再交换反例、统一裁决。本期没有新客户访谈、试单或续费记录。</p><p>第一轮分别找出可能的买家、最便宜的替代办法和交付成本。第二轮反问原厂是否已包办、客户能否自己做。第三轮按验证成本选择首访顺序。公开评价只代表作者的经历，网页报价不代表成交。</p><p>资料核对日期 2026-12-28　·　检索主题 Shopify B2B test orders、ERP 订单净价、multi-store delivery、BESS acceptance、voice regression、Jira bulk changes</p></details>
+    <div class="guide-end"><span>创业研究室　/　2026-12-28</span><a href="#start">回到需求 ↑</a></div>
+  </section>
+  <span class="guide-toast" role="status" hidden></span>
+</div>
+</section><section class="run">
       <div class="intro">
         <div class="lede">
           <div class="meta"><span class="issue">NO. 01</span> <time>2026-12-28</time>
@@ -443,17 +566,17 @@ html:not(.active) .workspace{display:block}
       <div class="meta"><span class="index">01</span><span class="badge green">试访</span>
         <span>产业研究 提案</span></div>
       <h2 id="title-1-1">换了配件，旧库存还能用同一张商品页吗？</h2>
-      <p class="buyer"><b>买方</b>对退货成本负责的出海硬件品牌运营负责人</p>
-      <div class="judgment"><h3>本轮判断</h3><p>先核一款改过配件的商品。客户能提供生效版清单、库存版本和页面改动记录时，交付按批次区分的修改清单及复核结果。公开更正案例证明错误会发生，尚无本服务的成交证据。</p></div>
+      <p class="buyer"><b>可能付款的人</b>对退货成本负责的出海硬件品牌运营负责人</p>
+      <div class="judgment"><h3>为什么这样判断</h3><p>先核一款改过配件的商品。客户能提供生效版清单、库存版本和页面改动记录时，交付按批次区分的修改清单及复核结果。公开更正案例证明错误会发生，尚无本服务的成交证据。</p></div>
       <dl>
-        <dt>具体痛点</dt><dd>配件、接口或规格换版后，新旧货可能同时在售。多个页面即使写得一样，也可能沿用了同一份错误规格。需要知道每一批实际发什么。</dd>
+        <dt>遇到的麻烦</dt><dd>配件、接口或规格换版后，新旧货可能同时在售。多个页面即使写得一样，也可能沿用了同一份错误规格。需要知道每一批实际发什么。</dd>
         <dt>关键质疑</dt><dd>如果仓库分不出新旧批次，就连正确文案也无法保证实际履约。仅凭评论或订单号不能推断厂批。</dd>
         <dt>AI 替代风险</dt><dd>通用模型和已有校对工具能找出文字差异。更难的是让品牌、运营和仓库确认哪个版本生效，并在修改后验证旧承诺确已撤下。</dd>
         <dt>判断变化</dt><dd>从按件制作商品资料，转到处理一次真实规格变更。按可验证的变更收费，先观察是否发生第二次采购。</dd>
       </dl>
       <div class="steps">
-        <section><h3>下一步试验</h3><p>请一位运营负责人展示一款在售商品最近的配件变更。以现有软件为对照，找出一条会改变发货、改图或客服答复的差异。请对方确认下一次是否愿意付费。</p></section>
-        <section><h3>停止条件</h3><p>拿不到权威清单、无法区分库存或没人有权改动时，不接核验单。若客户现有系统能全部完成，停止该提案。</p></section>
+        <section><h3>怎么验证</h3><p>请一位运营负责人展示一款在售商品最近的配件变更。以现有软件为对照，找出一条会改变发货、改图或客服答复的差异。请对方确认下一次是否愿意付费。</p></section>
+        <section><h3>什么情况停</h3><p>拿不到权威清单、无法区分库存或没人有权改动时，不接核验单。若客户现有系统能全部完成，停止该提案。</p></section>
       </div>
       <details><summary>交叉质疑 <span>2</span></summary><div class="review">
       <div class="review-top"><b>经营评审</b><span class="badge yellow">待查</span></div>
@@ -496,17 +619,17 @@ html:not(.active) .workspace{display:block}
       <div class="meta"><span class="index">02</span><span class="badge yellow">待查</span>
         <span>技术评审 提案</span></div>
       <h2 id="title-1-2">蓝牙退件首次配对正常，就能重新入库吗？</h2>
-      <p class="buyer"><b>买方</b>能修改质检标准的品牌质量负责人或受托维修中心</p>
-      <div class="judgment"><h3>本轮判断</h3><p>找一个反复出现却难以复现的症状，验证现有质检步骤遗漏了哪一次操作。让客户在原工位执行，优先验证是否会修订检测流程。</p></div>
+      <p class="buyer"><b>可能付款的人</b>能修改质检标准的品牌质量负责人或受托维修中心</p>
+      <div class="judgment"><h3>为什么这样判断</h3><p>找一个反复出现却难以复现的症状，验证现有质检步骤遗漏了哪一次操作。让客户在原工位执行，优先验证是否会修订检测流程。</p></div>
       <dl>
-        <dt>具体痛点</dt><dd>用户反映设备断电后无法重连。若仓库只做一次配对，可能判为正常。ELECOM 的公开公告展示了这样的故障形态，未证明特定仓库发生漏检。</dd>
+        <dt>遇到的麻烦</dt><dd>用户反映设备断电后无法重连。若仓库只做一次配对，可能判为正常。ELECOM 的公开公告展示了这样的故障形态，未证明特定仓库发生漏检。</dd>
         <dt>关键质疑</dt><dd>售后报告有退货原因和处置字段，未必有出厂批次和固件版本。若凭序列号就应退款，新增测试只会耽误处理。</dd>
         <dt>AI 替代风险</dt><dd>现成 ERP 已能汇总退货原因，模型也能写脚本。可能值得付费的是识别真假阴性、控制对照条件并让新步骤进入作业规程。</dd>
         <dt>判断变化</dt><dd>将宽泛的退货归因收窄到仓库可以重复验证的一步。单一案例不能外推到整批。</dd>
       </dl>
       <div class="steps">
-        <section><h3>下一步试验</h3><p>征得授权后，选同型号的已知正常件和疑似异常退件，盲测原流程与增加断电重连的流程。记录误判、操作时间和质量负责人是否采纳。</p></section>
-        <section><h3>停止条件</h3><p>无对照设备、没有复核标准、复测不能改变处置，或品牌已有明确无条件退换政策时停止。不做消费者责任认定。</p></section>
+        <section><h3>怎么验证</h3><p>征得授权后，选同型号的已知正常件和疑似异常退件，盲测原流程与增加断电重连的流程。记录误判、操作时间和质量负责人是否采纳。</p></section>
+        <section><h3>什么情况停</h3><p>无对照设备、没有复核标准、复测不能改变处置，或品牌已有明确无条件退换政策时停止。不做消费者责任认定。</p></section>
       </div>
       <details><summary>交叉质疑 <span>2</span></summary><div class="review">
       <div class="review-top"><b>产业研究</b><span class="badge yellow">待查</span></div>
@@ -549,17 +672,17 @@ html:not(.active) .workspace{display:block}
       <div class="meta"><span class="index">03</span><span class="badge yellow">待查</span>
         <span>产业研究 提案</span></div>
       <h2 id="title-1-3">固件升级后，电池为何掉得更快？</h2>
-      <p class="buyer"><b>买方</b>低功耗蓝牙设备的固件交付负责人</p>
-      <div class="judgment"><h3>本轮判断</h3><p>公开快检价可以抵后续服务费，只说明有此报价。先查明客户卡在测量、修复还是供应商确认。若不能改变回退、参数修正或下一步排查决定，暂停推销。</p></div>
+      <p class="buyer"><b>可能付款的人</b>低功耗蓝牙设备的固件交付负责人</p>
+      <div class="judgment"><h3>为什么这样判断</h3><p>公开快检价可以抵后续服务费，只说明有此报价。先查明客户卡在测量、修复还是供应商确认。若不能改变回退、参数修正或下一步排查决定，暂停推销。</p></div>
       <dl>
-        <dt>具体痛点</dt><dd>同一块板更新固件后耗电上升，团队难以区分故障来自代码、测量干扰还是无线条件变化。</dd>
+        <dt>遇到的麻烦</dt><dd>同一块板更新固件后耗电上升，团队难以区分故障来自代码、测量干扰还是无线条件变化。</dd>
         <dt>关键质疑</dt><dd>专业团队已有工具，能力偏弱的团队又可能无法准备两版固件和可恢复样机。</dd>
         <dt>AI 替代风险</dt><dd>AI 已能控制功耗仪。若客户自行重跑即可定位问题，外部团队能收的费用会下降。</dd>
         <dt>判断变化</dt><dd>撤回把通用两版功耗报告作为默认首选的建议。保留有明确后果、测试权限和修复负责人的项目。</dd>
       </dl>
       <div class="steps">
-        <section><h3>下一步试验</h3><p>要求买家演示旧版、新版和异常发生步骤。先用客户本地仪表复核，报价限定排查阶段并约定后续修复与复测条件，留存不能判定的范围。</p></section>
-        <section><h3>停止条件</h3><p>能自行解决、缺少授权、要求保证发版或必须承诺修好而没有修改权限时，不接单。</p></section>
+        <section><h3>怎么验证</h3><p>要求买家演示旧版、新版和异常发生步骤。先用客户本地仪表复核，报价限定排查阶段并约定后续修复与复测条件，留存不能判定的范围。</p></section>
+        <section><h3>什么情况停</h3><p>能自行解决、缺少授权、要求保证发版或必须承诺修好而没有修改权限时，不接单。</p></section>
       </div>
       <details><summary>交叉质疑 <span>2</span></summary><div class="review">
       <div class="review-top"><b>经营评审</b><span class="badge yellow">待查</span></div>
@@ -602,17 +725,17 @@ html:not(.active) .workspace{display:block}
       <div class="meta"><span class="index">04</span><span class="badge grey">搁置</span>
         <span>技术评审 提案</span></div>
       <h2 id="title-1-4">维修戒指收件时，怎样减少漏记？</h2>
-      <p class="buyer"><b>买方</b>高频珠宝维修店的店长和工坊负责人</p>
-      <div class="judgment"><h3>本轮判断</h3><p>真实店铺有拍照制度。现成维修系统也能连接相机，缺的是专用流程能额外省多少时间的实测。</p></div>
+      <p class="buyer"><b>可能付款的人</b>高频珠宝维修店的店长和工坊负责人</p>
+      <div class="judgment"><h3>为什么这样判断</h3><p>真实店铺有拍照制度。现成维修系统也能连接相机，缺的是专用流程能额外省多少时间的实测。</p></div>
       <dl>
-        <dt>具体痛点</dt><dd>顾客离开后才发现旧损没有看清，工坊需要回头找图、补问或重拍。损失频率有待核实。</dd>
+        <dt>遇到的麻烦</dt><dd>顾客离开后才发现旧损没有看清，工坊需要回头找图、补问或重拍。损失频率有待核实。</dd>
         <dt>关键质疑</dt><dd>如果柜台只需换一个拍摄角度，专用设备很难回本。</dd>
         <dt>AI 替代风险</dt><dd>手机可引导多角度补拍。必须测出固定光位带来的额外改善。</dd>
         <dt>判断变化</dt><dd>单店低价工具需大量门店。找到可复制的连锁采购渠道或可核实损失前，先不做专机。</dd>
       </dl>
       <div class="steps">
-        <section><h3>下一步试验</h3><p>先请店长展示上次补拍或补录的工单，核对实际耗时和谁付钱。只有两店愿参与且有下一批付费路径时才做对照。</p></section>
-        <section><h3>停止条件</h3><p>工单错绑就暂停。两店都不愿为下一批付款，则停止硬件开发。</p></section>
+        <section><h3>怎么验证</h3><p>先请店长展示上次补拍或补录的工单，核对实际耗时和谁付钱。只有两店愿参与且有下一批付费路径时才做对照。</p></section>
+        <section><h3>什么情况停</h3><p>工单错绑就暂停。两店都不愿为下一批付款，则停止硬件开发。</p></section>
       </div>
       <details><summary>交叉质疑 <span>2</span></summary><div class="review">
       <div class="review-top"><b>经营评审</b><span class="badge yellow">待查</span></div>
@@ -643,17 +766,17 @@ html:not(.active) .workspace{display:block}
       <div class="meta"><span class="index">05</span><span class="badge grey">搁置</span>
         <span>经营评审 提案</span></div>
       <h2 id="title-1-5">封装评级币能否整批拍摄上架？</h2>
-      <p class="buyer"><b>买方</b>每月有大批新增寄售品的币商</p>
-      <div class="judgment"><h3>本轮判断</h3><p>已有工具支持批量采集，评级服务提供的部分图片也能直接用于网售。缺少商家为额外设备付款的依据。</p></div>
+      <p class="buyer"><b>可能付款的人</b>每月有大批新增寄售品的币商</p>
+      <div class="judgment"><h3>为什么这样判断</h3><p>已有工具支持批量采集，评级服务提供的部分图片也能直接用于网售。缺少商家为额外设备付款的依据。</p></div>
       <dl>
-        <dt>具体痛点</dt><dd>正反面配错、反光重拍和上架录入可能拖慢周转，实际耗时尚未确认。</dd>
+        <dt>遇到的麻烦</dt><dd>正反面配错、反光重拍和上架录入可能拖慢周转，实际耗时尚未确认。</dd>
         <dt>关键质疑</dt><dd>库存总量容易高估每月新增入库量。</dd>
         <dt>AI 替代风险</dt><dd>手机识别和上架工具持续改进，剩余价值取决于装卸速度和难拍的壳况。</dd>
         <dt>判断变化</dt><dd>从专用拍摄机收缩为按批次计费的上门服务备选。</dd>
       </dl>
       <div class="steps">
-        <section><h3>下一步试验</h3><p>如果有同城委托，借一批币做现有扫描仪与手机固定光位的全流程计时。</p></section>
-        <section><h3>停止条件</h3><p>没有批量订单或节省的工时无法覆盖设备和售后，就不立项。</p></section>
+        <section><h3>怎么验证</h3><p>如果有同城委托，借一批币做现有扫描仪与手机固定光位的全流程计时。</p></section>
+        <section><h3>什么情况停</h3><p>没有批量订单或节省的工时无法覆盖设备和售后，就不立项。</p></section>
       </div>
       <details><summary>交叉质疑 <span>2</span></summary><div class="review">
       <div class="review-top"><b>产业研究</b><span class="badge grey">搁置</span></div>
@@ -684,17 +807,17 @@ html:not(.active) .workspace{display:block}
       <div class="meta"><span class="index">06</span><span class="badge grey">搁置</span>
         <span>技术评审 提案</span></div>
       <h2 id="title-1-6">二手名表磨损采集能否减少复检？</h2>
-      <p class="buyer"><b>买方</b>二手名表收购商与检验负责人</p>
-      <div class="judgment"><h3>本轮判断</h3><p>Bob’s Watches 的流程包括外观检查与机芯功能测试。两段引文来自同一商家，尚未证明买手愿意为专门的取像设备付款。</p></div>
+      <p class="buyer"><b>可能付款的人</b>二手名表收购商与检验负责人</p>
+      <div class="judgment"><h3>为什么这样判断</h3><p>Bob’s Watches 的流程包括外观检查与机芯功能测试。两段引文来自同一商家，尚未证明买手愿意为专门的取像设备付款。</p></div>
       <dl>
-        <dt>具体痛点</dt><dd>表壳、表圈与表链磨损影响成色描述。反光曲面可能令买手难以仅从一组图片判断磨损。</dd>
+        <dt>遇到的麻烦</dt><dd>表壳、表圈与表链磨损影响成色描述。反光曲面可能令买手难以仅从一组图片判断磨损。</dd>
         <dt>关键质疑</dt><dd>机芯状态、真伪和价值无法单靠外观照片确认。若仍需逐件复检，新增拍摄工序可能增加负担。</dd>
         <dt>AI 替代风险</dt><dd>手机的微距和引导拍摄继续改善。只有固定角度与多方向掠射光能增加可用信息时，专用工位才值得研究。</dd>
         <dt>判断变化</dt><dd>把目标缩小到减少一次外观复检，保留专业买手的最终判断。</dd>
       </dl>
       <div class="steps">
-        <section><h3>下一步试验</h3><p>同一批手表分别用常规手机和固定光位拍摄，随机打乱图组。请两名买手独立标记须复查的磨损点，对照实物记录遗漏与总耗时。</p></section>
-        <section><h3>停止条件</h3><p>若两名买手都需逐件复查且全程没有省时，暂停自动评级方案。</p></section>
+        <section><h3>怎么验证</h3><p>同一批手表分别用常规手机和固定光位拍摄，随机打乱图组。请两名买手独立标记须复查的磨损点，对照实物记录遗漏与总耗时。</p></section>
+        <section><h3>什么情况停</h3><p>若两名买手都需逐件复查且全程没有省时，暂停自动评级方案。</p></section>
       </div>
       <details><summary>交叉质疑 <span>2</span></summary><div class="review">
       <div class="review-top"><b>产业研究</b><span class="badge grey">搁置</span></div>
@@ -725,17 +848,17 @@ html:not(.active) .workspace{display:block}
       <div class="meta"><span class="index">07</span><span class="badge grey">搁置</span>
         <span>经营评审 提案</span></div>
       <h2 id="title-1-7">二手羊绒透光验洞能否节省整件工时？</h2>
-      <p class="buyer"><b>买方</b>羊绒回收商与洗护维修门店负责人</p>
-      <div class="judgment"><h3>本轮判断</h3><p>Cashmere Circle 提供代查选项。Nearly New Cashmere 的洗护与含小修套餐差价为 7 英镑，其中包含修补，无法据此推算单独验洞的付费意愿。</p></div>
+      <p class="buyer"><b>可能付款的人</b>羊绒回收商与洗护维修门店负责人</p>
+      <div class="judgment"><h3>为什么这样判断</h3><p>Cashmere Circle 提供代查选项。Nearly New Cashmere 的洗护与含小修套餐差价为 7 英镑，其中包含修补，无法据此推算单独验洞的付费意愿。</p></div>
       <dl>
-        <dt>具体痛点</dt><dd>验洞要检查衣身、袖筒和接缝。铺平、翻面和逐处确认可能比识别孔洞更耗时。</dd>
+        <dt>遇到的麻烦</dt><dd>验洞要检查衣身、袖筒和接缝。铺平、翻面和逐处确认可能比识别孔洞更耗时。</dd>
         <dt>关键质疑</dt><dd>洗护门店的服务报价不能直接反映二手回收商的检验预算。</dd>
         <dt>AI 替代风险</dt><dd>手机加背光板可能已足够。模型再快，若铺开衣物和翻面仍靠人工，整件吞吐量可能没有明显改善。</dd>
         <dt>判断变化</dt><dd>从单张图像的检出率转向整件衣物的操作耗时和遗漏。</dd>
       </dl>
       <div class="steps">
-        <section><h3>下一步试验</h3><p>用同一批包含深色、接缝和袖筒小洞的衣物，交替比较人工灯板检查和手机引导拍摄。复查每件衣物并记录全程秒数与漏掉的有洞件数。</p></section>
-        <section><h3>停止条件</h3><p>总耗时未缩短且遗漏没有减少，或经营者不愿为下一批验洞付费，就暂停设备投入。</p></section>
+        <section><h3>怎么验证</h3><p>用同一批包含深色、接缝和袖筒小洞的衣物，交替比较人工灯板检查和手机引导拍摄。复查每件衣物并记录全程秒数与漏掉的有洞件数。</p></section>
+        <section><h3>什么情况停</h3><p>总耗时未缩短且遗漏没有减少，或经营者不愿为下一批验洞付费，就暂停设备投入。</p></section>
       </div>
       <details><summary>交叉质疑 <span>2</span></summary><div class="review">
       <div class="review-top"><b>产业研究</b><span class="badge grey">搁置</span></div>
@@ -773,6 +896,7 @@ Wash, recondition and minor repair (e.g. up to three small holes): £25</blockqu
   const runs = [...document.querySelectorAll('.run')];
   if (!runs.length) return;
   runs.forEach(run => {
+    if (run.classList.contains('editorial')) return;
     const input = run.querySelector('input');
     const filters = [...run.querySelectorAll('[data-filter]')];
     const opts = [...run.querySelectorAll('.option')];
@@ -835,5 +959,71 @@ Wash, recondition and minor repair (e.g. up to three small holes): £25</blockqu
   select.addEventListener('change', change);
   change();
   document.documentElement.classList.add('active');
+})();
+
+;(() => {
+  document.querySelectorAll('.guide').forEach(root => {
+    const one = q => root.querySelector(q), all = q => [...root.querySelectorAll(q)];
+    const scripts = all('.script'), langs = all('[data-lang]');
+    function language(lang) {
+      scripts.forEach(p => {p.hidden = p.lang !== lang;});
+      langs.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    }
+    langs.forEach(b => b.addEventListener('click', () => language(b.dataset.lang)));
+    language('zh');
+    let timer;
+    const notify = text => {
+      const toast=one('.guide-toast');
+      clearTimeout(timer);
+      toast.textContent=text;
+      toast.hidden=false;
+      timer=setTimeout(()=>{toast.hidden=true;},3400);
+    };
+    all('[data-copy]').forEach(button => button.addEventListener('click',async () => {
+      const p=one(button.dataset.copy==='first'?'.first-line p':'.script:not([hidden])');
+      const text=p.textContent.replace(/^“|”$/g,'');
+      try {
+        await navigator.clipboard.writeText(text);
+        notify('已复制，可以粘贴到访谈提纲中');
+      } catch {
+        const selection = window.getSelection(), range=document.createRange();
+        range.selectNodeContents(p);
+        if (p.textContent !== text) {
+          range.setStart(p.firstChild,1);
+          range.setEnd(p.firstChild,p.textContent.length-1);
+        }
+        selection.removeAllRanges();
+        selection.addRange(range);
+        let copied=false;
+        try {copied=document.execCommand('copy');} catch {}
+        if (copied) selection.removeAllRanges();
+        notify(copied?'已复制':'已选中文字，请用系统复制功能');
+      }
+    }));
+    const input=one('input[type=search]'), filters=all('.filterbox button'), rows=all('.idea');
+    const count=one('output'),empty=one('.no-match');
+    let status='';
+    const normalize = s=>s.toLowerCase().normalize('NFKC').replace(/\s+/g,'');
+    function filter() {
+      const term=normalize(input.value);
+      let n=0;
+      rows.forEach(el=>{
+        el.hidden=!!(status && status!==el.dataset.status) || !normalize(el.textContent).includes(term);
+        if (!el.hidden) n++;
+        if (el.hidden || !term) el.open=false;
+        else el.open=!normalize(el.querySelector('summary').textContent).includes(term);
+      });
+      count.textContent=n+' / '+rows.length;
+      empty.hidden=n>0;
+      filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.status===status)));
+    }
+    const reset=()=>{input.value=status='';filter();};
+    one('.no-match button').addEventListener('click',()=>{reset();input.focus();});
+    filters.forEach(b=>b.addEventListener('click',()=>{status=b.dataset.status;filter();}));
+    input.addEventListener('input',filter);
+    document.querySelector('header .period select')?.addEventListener('change',reset);
+    filter();
+    root.classList.add('js');
+  });
 })();
 </script></body></html>
