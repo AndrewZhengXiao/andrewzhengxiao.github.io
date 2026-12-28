@@ -1,0 +1,151 @@
+name: Venture research
+
+"on":
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Run mode (ping and live use paid APIs)
+        type: choice
+        required: true
+        default: demo
+        options: [demo, scan, ping, live, rebuild]
+  schedule:
+    - cron: '17 1 * * 1,4'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: venture-research-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  research:
+    if: >-
+      github.ref == format('refs/heads/{0}', github.event.repository.default_branch) &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event_name == 'schedule' && vars.VENTURE_ENABLED == 'true'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      MODE: ${{ github.event_name == 'schedule' && 'live' || inputs.mode }}
+    defaults:
+      run:
+        working-directory: research
+    outputs:
+      report_id: ${{ steps.report.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Offline tests
+        run: python3 -m unittest discover -v
+
+      - name: Run without paid APIs
+        if: env.MODE == 'demo' || env.MODE == 'scan' || env.MODE == 'rebuild'
+        run: python3 run.py "$MODE"
+
+      - name: Check the three model APIs
+        if: env.MODE == 'ping'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
+          GPT_MODEL: ${{ vars.GPT_MODEL }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: python3 run.py ping
+
+      - name: Run the roundtable
+        if: env.MODE == 'live'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          CLAUDE_MODEL: ${{ vars.CLAUDE_MODEL }}
+          GPT_MODEL: ${{ vars.GPT_MODEL }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: python3 run.py live
+
+      - name: Save the demo or free scan
+        if: env.MODE == 'demo' || env.MODE == 'scan'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ env.MODE }}-${{ github.run_attempt }}
+          path: ${{ env.MODE == 'demo' && 'research/demo/index.html' || 'research/scan/leads.json' }}
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Save only the report and dated snapshots
+        id: report
+        if: env.MODE == 'live' || env.MODE == 'rebuild'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: report-${{ github.run_attempt }}
+          path: |
+            research/site/index.html
+            research/archive/*.json
+            research/initial.json
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: research
+    if: >-
+      needs.research.outputs.report_id != '' &&
+      (github.event_name == 'schedule' || inputs.mode == 'live' || inputs.mode == 'rebuild')
+    permissions:
+      contents: write
+      actions: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.research.outputs.report_id }}
+          path: ${{ runner.temp }}/verified-output
+          merge-multiple: true
+          digest-mismatch: error
+
+      - name: Commit the HTML and add new snapshots without replacing old ones
+        shell: bash
+        run: |
+          set -euo pipefail
+          src="$RUNNER_TEMP/verified-output"
+          [[ ! -L index.html && ! -L research && ! -L research/archive ]]
+          cmp -s "$src/initial.json" research/initial.json
+          [[ -s "$src/site/index.html" && ! -L "$src/site/index.html" ]]
+          mkdir -p research/archive
+          shopt -s nullglob
+          for file in "$src"/archive/*.json; do
+            name="$(basename "$file")"
+            [[ "$name" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}\.json$ ]]
+            [[ -s "$file" && ! -L "$file" && ! -L "research/archive/$name" ]]
+            if [[ -e "research/archive/$name" ]]; then
+              cmp -s "$file" "research/archive/$name" || { echo "Archive conflict: $name"; exit 1; }
+            else
+              install -m 0644 "$file" "research/archive/$name"
+              git add -- "research/archive/$name"
+            fi
+          done
+          install -m 0644 "$src/site/index.html" index.html
+          git add -- index.html
+          if git diff --cached --quiet; then
+            echo "No changes to publish."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Update venture research board"
+          # If the default branch advanced meanwhile, fail instead of overwriting it.
+          git push origin "HEAD:$GITHUB_REF"
+          # GITHUB_TOKEN commits do not trigger other push workflows.
+          gh workflow run deploy.yml --ref "$GITHUB_REF_NAME"
+        env:
+          GH_TOKEN: ${{ github.token }}

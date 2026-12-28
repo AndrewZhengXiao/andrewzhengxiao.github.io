@@ -1,0 +1,442 @@
+{
+  "date": "2026-12-28",
+  "id": "research-01",
+  "source_mode": "已有研究整理 · 本期未调用三家模型 API，评审角色代表分析视角",
+  "chair": "首期调研",
+  "models": {
+    "产业研究": "需求与替代方案",
+    "经营评审": "试验与停止条件",
+    "技术评审": "可测性与误差"
+  },
+  "queries": [
+    "同梱品 記載 訂正",
+    "GTIN セット商品",
+    "FBA Returns Report",
+    "Bluetooth 再接続 返金",
+    "firmware battery",
+    "jewelry intake",
+    "coin listing",
+    "condition grading",
+    "cashmere holes"
+  ],
+  "summary": "先核对一个真实变更批次，看库存、商品页和客服承诺是否一致。若有退件可复测，再验证仓库漏检。固件功耗服务暂缓，直到买家能提供具体故障和测试授权。",
+  "cards": [
+    {
+      "id": "P6",
+      "title": "换了配件，旧库存还能用同一张商品页吗？",
+      "buyer": "对退货成本负责的出海硬件品牌运营负责人",
+      "author": "产业研究",
+      "status": "试访",
+      "pain": "配件、接口或规格换版后，新旧货可能同时在售。多个页面即使写得一样，也可能沿用了同一份错误规格。需要知道每一批实际发什么。",
+      "reason": "先核一款改过配件的商品。客户能提供生效版清单、库存版本和页面改动记录时，交付按批次区分的修改清单及复核结果。公开更正案例证明错误会发生，尚无本服务的成交证据。",
+      "challenge": "如果仓库分不出新旧批次，就连正确文案也无法保证实际履约。仅凭评论或订单号不能推断厂批。",
+      "ai_risk": "通用模型和已有校对工具能找出文字差异。更难的是让品牌、运营和仓库确认哪个版本生效，并在修改后验证旧承诺确已撤下。",
+      "change": "从按件制作商品资料，转到处理一次真实规格变更。按可验证的变更收费，先观察是否发生第二次采购。",
+      "experiment": "请一位运营负责人展示一款在售商品最近的配件变更。以现有软件为对照，找出一条会改变发货、改图或客服答复的差异。请对方确认下一次是否愿意付费。",
+      "stop": "拿不到权威清单、无法区分库存或没人有权改动时，不接核验单。若客户现有系统能全部完成，停止该提案。",
+      "reviews": [
+        {
+          "by": "经营评审",
+          "objection": "已退回的货是历史损失。剩余货量不足时，额外核对费可能不值。",
+          "check": "按剩余可售件数和可避免的净损失算上限，排除客户自己会修掉的问题。",
+          "vote": "待查"
+        },
+        {
+          "by": "技术评审",
+          "objection": "同一商品编码未必能区分短期赠品与固定套装。不同平台规则也不能混用。",
+          "check": "对照厂家版本表和实际装箱证据，核查生效边界未知的订单。",
+          "vote": "试访"
+        }
+      ],
+      "response": "少一份关键材料就把相应批次列为未知。按已确认的变更给出旧货、新货和批次不明三组处理建议，最终由品牌签字。",
+      "evidence": [
+        {
+          "id": "S6-1",
+          "title": "Logicool · 包装与多个销售渠道同步更正",
+          "url": "https://press.logicool.co.jp/ja-jp/ASTRO-A20-X-LIGHTSPEED/",
+          "origin": "公开资料",
+          "published": "",
+          "quote": "パッケージの表記及びロジクール公式サイト、各販売店様での情報に誤りがございましたので、下記の通り訂正のご案内をいたします。",
+          "kind": "更正公告",
+          "stance": "支持"
+        },
+        {
+          "id": "S6-2",
+          "title": "GS1 Japan · 固定组合商品变更",
+          "url": "https://www.gs1jp.org/code/jan/gtin_rules/gtin_standard_09.html",
+          "origin": "公开资料",
+          "published": "",
+          "quote": "商品構成を変更したセット商品、その集合包装ともに、新しいGTINを設定します。",
+          "kind": "编码规则",
+          "stance": "背景"
+        },
+        {
+          "id": "S6-3",
+          "title": "GS1 Japan · 临时促销品例外",
+          "url": "https://www.gs1jp.org/code/jan/gtin_rules/gtin_standard_07.html",
+          "origin": "公开资料",
+          "published": "",
+          "quote": "特に従来品と分けて受発注を行わないのであれば、単品のGTINは変更せず、集合包装のみGTINを変更します。",
+          "kind": "规则例外",
+          "stance": "背景"
+        },
+        {
+          "id": "C6-1",
+          "title": "Shodo Print · 现有校对工具",
+          "url": "https://print.shodo.ink/",
+          "origin": "公开资料",
+          "published": "",
+          "quote": "商品マスターとの突き合わせも、1冊まるごとの通し読みも。人海戦術に頼ってきた校正を、ShodoプリントのAIエージェントが引き受けます。",
+          "kind": "替代方案",
+          "stance": "反证"
+        }
+      ]
+    },
+    {
+      "id": "P7",
+      "title": "蓝牙退件首次配对正常，就能重新入库吗？",
+      "buyer": "能修改质检标准的品牌质量负责人或受托维修中心",
+      "author": "技术评审",
+      "status": "待查",
+      "pain": "用户反映设备断电后无法重连。若仓库只做一次配对，可能判为正常。ELECOM 的公开公告展示了这样的故障形态，未证明特定仓库发生漏检。",
+      "reason": "找一个反复出现却难以复现的症状，验证现有质检步骤遗漏了哪一次操作。让客户在原工位执行，优先验证是否会修订检测流程。",
+      "challenge": "售后报告有退货原因和处置字段，未必有出厂批次和固件版本。若凭序列号就应退款，新增测试只会耽误处理。",
+      "ai_risk": "现成 ERP 已能汇总退货原因，模型也能写脚本。可能值得付费的是识别真假阴性、控制对照条件并让新步骤进入作业规程。",
+      "experiment": "征得授权后，选同型号的已知正常件和疑似异常退件，盲测原流程与增加断电重连的流程。记录误判、操作时间和质量负责人是否采纳。",
+      "stop": "无对照设备、没有复核标准、复测不能改变处置，或品牌已有明确无条件退换政策时停止。不做消费者责任认定。",
+      "change": "将宽泛的退货归因收窄到仓库可以重复验证的一步。单一案例不能外推到整批。",
+      "reviews": [
+        {
+          "by": "产业研究",
+          "objection": "谁会为增加质检步骤付钱？仓库可能只关心每小时处理件数。",
+          "check": "分别核对谁承担二次退货成本、谁能改作业规程。",
+          "vote": "待查"
+        },
+        {
+          "by": "经营评审",
+          "objection": "如果只按序列号分流，扫码就能完成。",
+          "check": "先用现成规则跑同一批，计算新增正确处置扣除人工和误拦后的价值。",
+          "vote": "待查"
+        }
+      ],
+      "response": "优先把公开召回与退款批次按品牌规则处理。仅对仍需内部质量判断、可获得正确对照的案例测试，禁止用复测拒绝正当退货。",
+      "evidence": [
+        {
+          "id": "S7-1",
+          "title": "ELECOM · 键盘断电后重连异常",
+          "url": "https://www.elecom.co.jp/news/important/20250515-01/",
+          "origin": "公开资料",
+          "published": "",
+          "quote": "またはペアリング成功後、対象製品の電源を切ると再接続できなくなる。",
+          "kind": "故障公告",
+          "stance": "支持"
+        },
+        {
+          "id": "S7-2",
+          "title": "Amazon · FBA 退货报表字段",
+          "url": "https://developer-docs.amazon/sp-api/docs/report-type-values-fba",
+          "origin": "公开资料",
+          "published": "",
+          "quote": "Contains customer returned items received at an Amazon fulfillment center, including Return Reason and Disposition.",
+          "kind": "平台字段",
+          "stance": "背景"
+        },
+        {
+          "id": "C7-1",
+          "title": "领星 ERP · 现成的退货分析",
+          "url": "https://www.lingxing.com/help/article/ReturnAnalysis",
+          "origin": "公开资料",
+          "published": "",
+          "quote": "按MSKU、ASIN、父ASIN、SKU、SPU维度统计各商品的退货数据，并整合买家之声数据；",
+          "kind": "替代方案",
+          "stance": "反证"
+        },
+        {
+          "id": "C7-2",
+          "title": "领星 ERP · 入库批次的含义",
+          "url": "https://www.lingxing.com/help/article/batchDetail",
+          "origin": "公开资料",
+          "published": "",
+          "quote": "批次明细中批次是由入库产生的，入库将会在对应仓库创建一个新批次。",
+          "kind": "数据限制",
+          "stance": "反证"
+        }
+      ]
+    },
+    {
+      "id": "P1",
+      "title": "固件升级后，电池为何掉得更快？",
+      "buyer": "低功耗蓝牙设备的固件交付负责人",
+      "author": "产业研究",
+      "status": "待查",
+      "pain": "同一块板更新固件后耗电上升，团队难以区分故障来自代码、测量干扰还是无线条件变化。",
+      "reason": "公开快检价可以抵后续服务费，只说明有此报价。先查明客户卡在测量、修复还是供应商确认。若不能改变回退、参数修正或下一步排查决定，暂停推销。",
+      "challenge": "专业团队已有工具，能力偏弱的团队又可能无法准备两版固件和可恢复样机。",
+      "ai_risk": "AI 已能控制功耗仪。若客户自行重跑即可定位问题，外部团队能收的费用会下降。",
+      "experiment": "要求买家演示旧版、新版和异常发生步骤。先用客户本地仪表复核，报价限定排查阶段并约定后续修复与复测条件，留存不能判定的范围。",
+      "stop": "能自行解决、缺少授权、要求保证发版或必须承诺修好而没有修改权限时，不接单。",
+      "change": "撤回把通用两版功耗报告作为默认首选的建议。保留有明确后果、测试权限和修复负责人的项目。",
+      "reviews": [
+        {
+          "by": "经营评审",
+          "vote": "待查",
+          "objection": "实板测试并非空白市场，设计公司也提供自动化功耗分析。",
+          "check": "过去三次发版，有几次把排查费单列给外部团队？"
+        },
+        {
+          "by": "技术评审",
+          "vote": "试访",
+          "objection": "日志标出的时刻未必与实际休眠时刻一致。",
+          "check": "加入同版本重复对照，先验证漂移和量程。"
+        }
+      ],
+      "response": "限定在有明确截止日、能恢复基线的项目。若普通工具足以独立解决，就放弃。",
+      "evidence": [
+        {
+          "id": "S1-1",
+          "title": "Wirepas 的固件验证流程",
+          "url": "https://www.qoitech.com/customer-cases/wirepas/",
+          "kind": "官方流程",
+          "origin": "上轮调研 · 公开网页",
+          "published": "",
+          "stance": "支持",
+          "quote": "When a new firmware build is pushed, Jenkins automatically triggers the Otii Automation Toolbox, which starts current consumption tests"
+        },
+        {
+          "id": "C1-1",
+          "title": "needCode 的实板测试能力",
+          "url": "https://response.nordicsemi.com/nordic-partner-needcode",
+          "kind": "替代方案",
+          "origin": "上轮调研 · 公开网页",
+          "published": "",
+          "stance": "反证",
+          "quote": "Test automation and quality assurance: CI/CD, hardware-in-the-loop (HIL) test rigs, cross-device interoperability testing across iOS/Android handsets, and power profiling on real hardware."
+        },
+        {
+          "id": "C1-2",
+          "title": "Adafruit · Nordic PPK2 低成本自测",
+          "url": "https://www.adafruit.com/product/5048",
+          "origin": "公开资料",
+          "published": "",
+          "quote": "Nordic nRF-PPK2 - Power Profiler Kit II - Power Measurement Tool Product ID: 5048 $99.95",
+          "kind": "替代方案",
+          "stance": "反证"
+        },
+        {
+          "id": "S1-2",
+          "title": "Novel Bits · 功耗快检及抵扣条件",
+          "url": "https://novelbits.io/consulting/",
+          "origin": "公开资料",
+          "published": "",
+          "quote": "$1,500 credited toward a full engagement",
+          "kind": "公开报价",
+          "stance": "背景"
+        }
+      ]
+    },
+    {
+      "id": "P2",
+      "title": "维修戒指收件时，怎样减少漏记？",
+      "buyer": "高频珠宝维修店的店长和工坊负责人",
+      "author": "技术评审",
+      "status": "搁置",
+      "pain": "顾客离开后才发现旧损没有看清，工坊需要回头找图、补问或重拍。损失频率有待核实。",
+      "reason": "真实店铺有拍照制度。现成维修系统也能连接相机，缺的是专用流程能额外省多少时间的实测。",
+      "challenge": "如果柜台只需换一个拍摄角度，专用设备很难回本。",
+      "ai_risk": "手机可引导多角度补拍。必须测出固定光位带来的额外改善。",
+      "experiment": "先请店长展示上次补拍或补录的工单，核对实际耗时和谁付钱。只有两店愿参与且有下一批付费路径时才做对照。",
+      "stop": "工单错绑就暂停。两店都不愿为下一批付款，则停止硬件开发。",
+      "change": "单店低价工具需大量门店。找到可复制的连锁采购渠道或可核实损失前，先不做专机。",
+      "reviews": [
+        {
+          "by": "经营评审",
+          "vote": "待查",
+          "objection": "门店声称会拍照，并未证明有频繁纠纷。",
+          "check": "请店长出示最近一次补问的匿名工单。"
+        },
+        {
+          "by": "产业研究",
+          "vote": "待查",
+          "objection": "现有软件和廉价相机可能已足够。",
+          "check": "同一戒指用手机和支架分别拍，让技师选能交接的一组。"
+        }
+      ],
+      "response": "先核查工单与图像能否对应，收益测算只计可核实的省时和减损。",
+      "evidence": [
+        {
+          "id": "S2-1",
+          "title": "亚特兰大维修门店的收件条款",
+          "url": "https://www.jewelryrepairofatlanta.com/pages/repair-terms-conditions",
+          "kind": "官方流程",
+          "origin": "上轮调研 · 公开网页",
+          "published": "",
+          "stance": "支持",
+          "quote": "We photograph every piece at the time of intake."
+        },
+        {
+          "id": "C2-1",
+          "title": "The Edge 支持的现成相机",
+          "url": "https://edgeuser.com/Knowledge/Supported-Hardware",
+          "kind": "替代方案",
+          "origin": "上轮调研 · 公开网页",
+          "published": "",
+          "stance": "反证",
+          "quote": "Logitech C920s Camera: $70.00"
+        }
+      ]
+    },
+    {
+      "id": "P3",
+      "title": "封装评级币能否整批拍摄上架？",
+      "buyer": "每月有大批新增寄售品的币商",
+      "author": "经营评审",
+      "status": "搁置",
+      "pain": "正反面配错、反光重拍和上架录入可能拖慢周转，实际耗时尚未确认。",
+      "reason": "已有工具支持批量采集，评级服务提供的部分图片也能直接用于网售。缺少商家为额外设备付款的依据。",
+      "challenge": "库存总量容易高估每月新增入库量。",
+      "ai_risk": "手机识别和上架工具持续改进，剩余价值取决于装卸速度和难拍的壳况。",
+      "experiment": "如果有同城委托，借一批币做现有扫描仪与手机固定光位的全流程计时。",
+      "stop": "没有批量订单或节省的工时无法覆盖设备和售后，就不立项。",
+      "change": "从专用拍摄机收缩为按批次计费的上门服务备选。",
+      "reviews": [
+        {
+          "by": "产业研究",
+          "vote": "搁置",
+          "objection": "卖家可以使用一部分现成的认证图。",
+          "check": "确认实际需要补拍的占比。"
+        },
+        {
+          "by": "技术评审",
+          "vote": "搁置",
+          "objection": "配对和上架已有软件覆盖。",
+          "check": "只计入比现有软件额外节省的工时。"
+        }
+      ],
+      "response": "只有买家愿意提供真实积压批次，并愿为代拍付款时再评估。",
+      "evidence": [
+        {
+          "id": "S3-1",
+          "title": "FireCoinManager 批量采集",
+          "url": "https://firecoinmanager.com/",
+          "kind": "替代方案",
+          "origin": "上轮调研 · 公开网页",
+          "published": "",
+          "stance": "背景",
+          "quote": "Flatbed, camera or phone. Many coins per scan"
+        },
+        {
+          "id": "C3-1",
+          "title": "PCGS TrueView 的网售用图说明",
+          "url": "https://www.pcgs.com/trueview",
+          "kind": "官方流程",
+          "origin": "上轮调研 · 公开网页",
+          "published": "",
+          "stance": "反证",
+          "quote": "Use TrueView to sell your coins on sites like eBay and Collectors Corner"
+        }
+      ]
+    },
+    {
+      "id": "P4",
+      "title": "二手名表磨损采集能否减少复检？",
+      "buyer": "二手名表收购商与检验负责人",
+      "author": "技术评审",
+      "status": "搁置",
+      "pain": "表壳、表圈与表链磨损影响成色描述。反光曲面可能令买手难以仅从一组图片判断磨损。",
+      "reason": "Bob’s Watches 的流程包括外观检查与机芯功能测试。两段引文来自同一商家，尚未证明买手愿意为专门的取像设备付款。",
+      "challenge": "机芯状态、真伪和价值无法单靠外观照片确认。若仍需逐件复检，新增拍摄工序可能增加负担。",
+      "ai_risk": "手机的微距和引导拍摄继续改善。只有固定角度与多方向掠射光能增加可用信息时，专用工位才值得研究。",
+      "experiment": "同一批手表分别用常规手机和固定光位拍摄，随机打乱图组。请两名买手独立标记须复查的磨损点，对照实物记录遗漏与总耗时。",
+      "stop": "若两名买手都需逐件复查且全程没有省时，暂停自动评级方案。",
+      "change": "把目标缩小到减少一次外观复检，保留专业买手的最终判断。",
+      "reviews": [
+        {
+          "by": "产业研究",
+          "objection": "门店已有多角度留图流程。",
+          "check": "请买手指出最近一次因照片不清而重复检查的部位。",
+          "vote": "搁置"
+        },
+        {
+          "by": "经营评审",
+          "objection": "补光提高画质也可能延长摆放时间。",
+          "check": "把放表、转向、取图、复检的工时相加比较。",
+          "vote": "搁置"
+        }
+      ],
+      "response": "先证明能减少补拍或复检，再谈固定光位的价值。功能和真伪交给专业检验。",
+      "evidence": [
+        {
+          "id": "S4-1",
+          "title": "Bob’s Watches · 外观检查",
+          "url": "https://www.bobswatches.com/more/rolex-condition-grading",
+          "kind": "门店流程",
+          "stance": "支持",
+          "origin": "既有调研 · 公开网页",
+          "published": "",
+          "quote": "Graders evaluate the casing, bracelet, bezel, and all other components for any signs of damage, wear, or replacement."
+        },
+        {
+          "id": "C4-1",
+          "title": "Bob’s Watches · 功能测试",
+          "url": "https://www.bobswatches.com/more/rolex-condition-grading",
+          "kind": "检验边界",
+          "stance": "反证",
+          "origin": "既有调研 · 公开网页",
+          "published": "",
+          "quote": "This includes examining the movement for accuracy, testing the power reserve, and checking all the complications, such as date changes, chronograph functions, and more."
+        }
+      ]
+    },
+    {
+      "id": "P5",
+      "title": "二手羊绒透光验洞能否节省整件工时？",
+      "buyer": "羊绒回收商与洗护维修门店负责人",
+      "author": "经营评审",
+      "status": "搁置",
+      "pain": "验洞要检查衣身、袖筒和接缝。铺平、翻面和逐处确认可能比识别孔洞更耗时。",
+      "reason": "Cashmere Circle 提供代查选项。Nearly New Cashmere 的洗护与含小修套餐差价为 7 英镑，其中包含修补，无法据此推算单独验洞的付费意愿。",
+      "challenge": "洗护门店的服务报价不能直接反映二手回收商的检验预算。",
+      "ai_risk": "手机加背光板可能已足够。模型再快，若铺开衣物和翻面仍靠人工，整件吞吐量可能没有明显改善。",
+      "experiment": "用同一批包含深色、接缝和袖筒小洞的衣物，交替比较人工灯板检查和手机引导拍摄。复查每件衣物并记录全程秒数与漏掉的有洞件数。",
+      "stop": "总耗时未缩短且遗漏没有减少，或经营者不愿为下一批验洞付费，就暂停设备投入。",
+      "change": "从单张图像的检出率转向整件衣物的操作耗时和遗漏。",
+      "reviews": [
+        {
+          "by": "产业研究",
+          "objection": "部分顾客自行标记孔洞。",
+          "check": "先查需店员完整排查的实际件数和收费方式。",
+          "vote": "搁置"
+        },
+        {
+          "by": "技术评审",
+          "objection": "局部透光可能来自接缝或针织纹理。",
+          "check": "保留人工复核，记录误报和漏报各造成的时间损失。",
+          "vote": "搁置"
+        }
+      ],
+      "response": "把铺展、翻面和二次复核纳入计时，单列不同衣物类型。",
+      "evidence": [
+        {
+          "id": "S5-1",
+          "title": "Cashmere Circle · 代查孔洞",
+          "url": "https://www.cashmere-circle.co.uk/products/invisible-mend-service",
+          "kind": "可选服务",
+          "stance": "支持",
+          "origin": "既有调研 · 公开网页",
+          "published": "",
+          "quote": "If you'd rather we inspected your garment for holes please select our VIP Concierge Service."
+        },
+        {
+          "id": "C5-1",
+          "title": "Nearly New Cashmere · 洗护与小修",
+          "url": "https://www.nearlynewcashmere.co.uk/pages/cashmere-repair-service",
+          "kind": "套餐报价",
+          "stance": "背景",
+          "origin": "既有调研 · 公开网页",
+          "published": "",
+          "quote": "Wash and recondition: £18\nWash, recondition and minor repair (e.g. up to three small holes): £25"
+        }
+      ]
+    }
+  ]
+}

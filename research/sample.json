@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-28",
+  "id": "DEMO-01",
+  "source_mode": "上轮公开调研 · 角色发言为示意",
+  "chair": "claude",
+  "models": {
+    "claude": "演示角色 · 未调用",
+    "gpt": "演示角色 · 未调用",
+    "gemini": "演示角色 · 未调用"
+  },
+  "queries": [
+    "jewelry intake"
+  ],
+  "summary": "界面演示，仅供了解评审结构。",
+  "cards": [
+    {
+      "id": "P2",
+      "title": "维修戒指收件时，怎样减少漏记？",
+      "buyer": "高频珠宝维修店的店长和工坊负责人",
+      "author": "gpt",
+      "status": "待查",
+      "pain": "顾客离开后才发现旧损没有看清，工坊需要回头找图、补问或重拍。损失频率有待核实。",
+      "reason": "真实店铺有拍照制度。现成维修系统也能连接相机，缺的是专用流程能额外省多少时间的实测。",
+      "challenge": "如果柜台只需换一个拍摄角度，专用设备很难回本。",
+      "ai_risk": "手机可引导多角度补拍。必须测出固定光位带来的额外改善。",
+      "experiment": "两家门店各对照 10 单原流程与 10 单引导流程，计时并由技师盲评。",
+      "stop": "工单错绑就暂停。两店都不愿为下一批付款，则停止硬件开发。",
+      "change": "先测试手边的手机，固定光位单独参与对照。",
+      "reviews": [
+        {
+          "by": "claude",
+          "vote": "待查",
+          "objection": "门店声称会拍照，并未证明有频繁纠纷。",
+          "check": "请店长出示最近一次补问的匿名工单。"
+        },
+        {
+          "by": "gemini",
+          "vote": "待查",
+          "objection": "现有软件和廉价相机可能已足够。",
+          "check": "同一戒指用手机和支架分别拍，让技师选能交接的一组。"
+        }
+      ],
+      "response": "保留工单与图像一致性的验证，撤回以潜在赔偿额做收益预测的设想。",
+      "evidence": [
+        {
+          "id": "S2-1",
+          "title": "亚特兰大维修门店的收件条款",
+          "url": "https://www.jewelryrepairofatlanta.com/pages/repair-terms-conditions",
+          "kind": "官方流程",
+          "origin": "上轮调研 · 公开网页",
+          "published": "",
+          "stance": "支持",
+          "quote": "We photograph every piece at the time of intake."
+        },
+        {
+          "id": "C2-1",
+          "title": "The Edge 支持的现成相机",
+          "url": "https://edgeuser.com/Knowledge/Supported-Hardware",
+          "kind": "替代方案",
+          "origin": "上轮调研 · 公开网页",
+          "published": "",
+          "stance": "反证",
+          "quote": "Logitech C920s Camera: $70.00"
+        }
+      ]
+    }
+  ]
+}
