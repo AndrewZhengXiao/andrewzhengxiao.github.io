@@ -1,6 +1,6 @@
 # 创业需求圆桌
 
-公开首页来自 `research/initial.json` 和以 UTC 日期命名的 `research/archive/*.json`，首期为人工整理的公开调研。访问 [线上首页](https://aihustar.net/) 可切换最近 24 期，旧期保留在版本库。不要把个人信息、客户材料、未发布产品、密钥、原始订单或反馈放到此公共仓库。
+公开首页包含人工整理的首期 `research/initial.json`、后续复审 `research/review-05.json` 和以 UTC 日期命名的自动研究 `research/archive/*.json`。同日先展示自动研究，再展示复审和首期。复审不占自动研究的每日名额，不触发模型调用。访问 [线上首页](https://aihustar.net/) 可切换最近 24 期，旧期保留在版本库。不要把个人信息、客户材料、未发布产品、密钥、原始订单或反馈放到此公共仓库。
 
 ## 本地生成
 

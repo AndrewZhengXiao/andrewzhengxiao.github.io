@@ -1,0 +1,256 @@
+{
+  "id": "review-05",
+  "date": "2026-12-28",
+  "chair": "研究复审",
+  "source_mode": "公开资料与历史样本复核。三个评审视角由 GPT 同体系独立提出，再交换反例、统一裁决。本期没有新客户访谈、试单或续费记录。",
+  "models": {
+    "采购评审": "谁批准付款，原合同能否拆出预算",
+    "产品评审": "换客户还能否复用，企业自建能做到哪一步",
+    "经营评审": "按付费合同核算增长和交付工时"
+  },
+  "queries": [
+    "Shopify B2B test orders",
+    "ERP 订单净价",
+    "multi-store delivery",
+    "BESS acceptance",
+    "voice regression",
+    "Jira bulk changes"
+  ],
+  "summary": "先问多店实施商，专价改动后，谁出钱核对订单与财务入账？只在两家独立买方能说明各自为相同结果花了多少钱、如何验收时，再做对照。储能复测留作备选。",
+  "cards": [
+    {
+      "id": "P01",
+      "status": "试访",
+      "title": "多店专价变更后，谁核对最终入账？",
+      "buyer": "承接多个 Shopify B2B 店铺的交付负责人",
+      "author": "采购评审",
+      "reason": "优先找能回顾上一批上线的人。先查谁承担返工、哪笔费用能拆出来，再看多个店能否共用一套检查。尚未找到愿意独立购买这项服务的证据。",
+      "pain": "同一商品在企业客户、地点或市场变更后，专价、折扣和税额可能不同。要从约定价格追到订单行，再与财务系统里的净额对照。",
+      "challenge": "商户可能已经把对账放在维保合同内。即使出了差错，实施商也可能自行修正，不会另买服务。",
+      "ai_risk": "Shopify 教客户自测结账，SparkLayer 支持草稿测试和批量算价。实施商可自己接接口。若两边沿用同一份错误价表，结果相符也无法证明价格正确。",
+      "change": "上轮按行业广泛找采购记录。这次集中找同一类交付负责人。一个实施商管十家店，若只由它付款，只计一个买家。",
+      "experiment": "请负责人回顾一次调价。草稿正常后，首张正式订单进 ERP 时还需改动吗？若有可拆支出，再找第二家独立买方。取得报价反馈、下一次任务日期与授权后，在买方本地对照独立批准的价表、订单和财务记录。",
+      "stop": "两位对口人均确认由原厂包办、无另外预算，先停这类提案。无人回复只说明接触方式尚未验证。若每店都要重写规则，放弃批量交付的假设。",
+      "reviews": [
+        {
+          "by": "产品评审",
+          "vote": "待查",
+          "objection": "商户的公开差评只能说明有人遇过问题。哪一步真会漏过已有检查？",
+          "check": "请买家在本地复现一次前台正确、入账仍须返工的例子，并对照当前版本。"
+        },
+        {
+          "by": "经营评审",
+          "vote": "试访",
+          "objection": "统一开票能少签合同，却未必能节省逐店实施时间。",
+          "check": "分别记录第一次接入、增加一家店、再次上线的工时。追问撤掉外部维护后还能否自行通过。"
+        }
+      ],
+      "response": "保留访谈，先测采购和交付是否能成批进行。若实施商只是转述商户支出，回到实际买家重新计数。",
+      "evidence": [
+        {
+          "id": "S1",
+          "stance": "支持",
+          "kind": "单一商户自述，未核实当前版本",
+          "title": "BSS B2B 用户自述 · 欧洲不同税率",
+          "quote": "issues with calculating the net price",
+          "url": "https://apps.shopify.com/b2b-solution-custom-pricing/reviews?ratings%5B%5D=2#review-1844522",
+          "origin": "公开材料",
+          "published": "2026-12-28 核查"
+        },
+        {
+          "id": "S2",
+          "stance": "反证",
+          "kind": "平台自测指南",
+          "title": "Shopify · 测试 B2B 设置",
+          "quote": "Confirm that the cart and checkout display the expected price",
+          "url": "https://help.shopify.com/en/manual/b2b/getting-started/testing",
+          "origin": "公开材料",
+          "published": "2026-12-28 核查"
+        },
+        {
+          "id": "S3",
+          "stance": "反证",
+          "kind": "原厂自测",
+          "title": "SparkLayer · 上线前草稿测试",
+          "quote": "The test order appears as a draft in Shopify",
+          "url": "https://docs.sparklayer.io/help/get-started/launching",
+          "origin": "公开材料",
+          "published": "2026-12-28 核查"
+        },
+        {
+          "id": "S4",
+          "stance": "反证",
+          "kind": "开发者文档",
+          "title": "SparkLayer · 净价接口",
+          "quote": "The first list that has prices for the SKU wins",
+          "url": "https://docs.sparklayer.io/developers/api/pricing/calculate-pricing",
+          "origin": "公开材料",
+          "published": "2026-12-28 核查"
+        },
+        {
+          "id": "S5",
+          "stance": "背景",
+          "kind": "潜在接触渠道",
+          "title": "SparkLayer · 实施伙伴目录",
+          "quote": "B2B eCommerce agency building Shopify Plus and BigCommerce stores",
+          "url": "https://www.sparklayer.io/integrations/agency-partners/",
+          "origin": "公开材料",
+          "published": "2026-12-28 核查"
+        },
+        {
+          "id": "S6",
+          "stance": "反证",
+          "kind": "工具说明",
+          "title": "Checkly · 已有自动化测试能力",
+          "quote": "Run your Playwright suite as production monitors",
+          "url": "https://www.checklyhq.com/pricing/",
+          "origin": "公开材料",
+          "published": "2026-12-28 核查"
+        }
+      ]
+    },
+    {
+      "id": "P02",
+      "status": "待查",
+      "title": "储能复测，谁愿意另付一次检查费？",
+      "buyer": "多项目储能集成商的售后或调试负责人",
+      "author": "产品评审",
+      "reason": "只在有实际复测支出、计量边界和使用权限时重开。公开市场存在独立检测报价，单凭报价还无法判断客户愿意把其中一道工序交给新团队。",
+      "pain": "电池管理系统的记录与并网点交付值可能不同。设备损耗、采样时刻和合同约定都会影响比较。",
+      "challenge": "一次外购可能主要购买签字、保险和责任承担。剥离这些后，复算本身还有多少预算？",
+      "ai_risk": "原厂和客户都有日志、现场权限和诊断工具。模型更强会降低写脚本的成本。两份来自同一仪表的数据相符，仍可能同时偏离真实值。",
+      "change": "暂停向大型独立工程机构推销分包。优先了解上一次质保之外，谁为重测买了单。",
+      "experiment": "拿到买方许可后，先核验合同测量点、独立计量记录、重测发票与下一次事件。日志留在客户环境，授权范围外只讨论流程。",
+      "stop": "没有独立参照却要求证明实物真伪，或必须由指定机构签章，停止。原厂全包且无额外预算，同样停止。",
+      "reviews": [
+        {
+          "by": "采购评审",
+          "vote": "待查",
+          "objection": "一整项验收合同能拆开买吗？",
+          "check": "追问改由第二家做时能否扣减原费用，及谁批准数据使用。"
+        },
+        {
+          "by": "经营评审",
+          "vote": "搁置",
+          "objection": "一次大项目报价很可能不能复制到小项目。",
+          "check": "按容量、交付范围和责任重新询价。"
+        }
+      ],
+      "response": "先保存采购触发条件。出现有权限且能单独付款的实际项目后再排期。",
+      "evidence": [
+        {
+          "id": "B1",
+          "stance": "背景",
+          "kind": "技术解释",
+          "title": "Intertek CEA · 保证边界",
+          "quote": "after passing through the power conversion system, transformers, and site cabling",
+          "url": "https://www.intertekcea.com/cea-blog/why-bess-performance-guarantees-are-more-complex-than-they-seem",
+          "origin": "公开材料",
+          "published": "2026-12-28 核查"
+        },
+        {
+          "id": "B2",
+          "stance": "反证",
+          "kind": "厂商公开未税报价",
+          "title": "volytica · 独立现场验收服务",
+          "quote": "BASIC starts at €2,900 plus €10 per MWh",
+          "url": "https://www.volytica.com/solutions/bess-sat/",
+          "origin": "公开材料",
+          "published": "2026-12-28 核查"
+        }
+      ]
+    },
+    {
+      "id": "P03",
+      "status": "搁置",
+      "title": "单次语音转接复验能重复出售吗？",
+      "buyer": "为多家服务商维护电话助手的实施团队",
+      "author": "经营评审",
+      "reason": "暂停单次复验。只有一次发布能复用到多个客户，并有权核对最终业务记录，才值得重查。",
+      "pain": "转接成功后仍可能出现漏单或重复建单。要确认客户最终收到的记录是否正确且唯一。",
+      "challenge": "工具按分钟计费，实施商已有版本回归能力。额外报告能否改变发布决定？",
+      "ai_risk": "模型生成通话、脚本和断言的成本正在下降。现有测试平台也支持按客户复跑，测试脚本容易由实施商自己维护。",
+      "change": "撤下家政语音单次测试，也不因其他行业客单高就直接移植。",
+      "experiment": "仅在有共用版本的付费实施商提供平台检查通过却仍错单的授权样本时，比较现有工具和业务终态。",
+      "stop": "没有合法回读权限，或每次都要逐户重搭接口，继续搁置。",
+      "reviews": [
+        {
+          "by": "产品评审",
+          "vote": "搁置",
+          "objection": "按分钟的测试价能覆盖整套验收吗？",
+          "check": "分别列出线路成本、业务写入核对与跨客户支持。"
+        },
+        {
+          "by": "采购评审",
+          "vote": "待查",
+          "objection": "谁会为每次发布再付一笔？",
+          "check": "查上一版实际额外支出和下次预算。"
+        }
+      ],
+      "response": "工具定价不能直接与定制服务费比较。能把多客户验证合并成一次付费的证据仍然缺失。",
+      "evidence": [
+        {
+          "id": "V1",
+          "stance": "背景",
+          "kind": "厂商公开标价",
+          "title": "Cekura · 测试分钟计价",
+          "quote": "$0.25 per voice testing minute",
+          "url": "https://www.cekura.ai/pricing",
+          "origin": "公开材料",
+          "published": "2026-12-28 核查"
+        },
+        {
+          "id": "V2",
+          "stance": "反证",
+          "kind": "代理商操作指南",
+          "title": "Cekura · 多客户质量管理",
+          "quote": "A standing test suite that re-runs after every prompt edit, model swap, or tool change, per client.",
+          "url": "https://www.cekura.ai/blogs/ai-voice-agent-agency",
+          "origin": "公开材料",
+          "published": "2026-12-28 核查"
+        }
+      ]
+    },
+    {
+      "id": "P04",
+      "status": "搁置",
+      "title": "Jira 的批量变更还缺哪一道审批？",
+      "buyer": "负责多个企业站点的管理员和治理负责人",
+      "author": "产品评审",
+      "reason": "暂停通用撤回工具。只保留有具体审批或审计要求，现有套件无法满足且客户愿意另付费的场景。",
+      "pain": "自动化或批量操作可能影响大量工作项。管理员既关心撤回，也需要知道谁批准、能恢复哪些字段。",
+      "challenge": "已有插件支持预览、批准和撤回。高标价、安装量和评论都不能代表续费收入。",
+      "ai_risk": "Agent 可写恢复脚本和差异报告。客户若已通过权限、备份与审批满足要求，独立插件很难收费。",
+      "change": "从搜索低星评价，改为核对上一次真实治理采购与未覆盖的要求。",
+      "experiment": "若出现主动线索，先请管理员说明已买的产品、未满足的条款、实际撤回边界和续费时间。",
+      "stop": "合规要求由原有套件覆盖，或只有个人兴趣且无预算，继续搁置。",
+      "reviews": [
+        {
+          "by": "经营评审",
+          "vote": "搁置",
+          "objection": "不同插件同样按席位收费，服务内容可比吗？",
+          "check": "只比较同一席位档和同一治理要求。"
+        },
+        {
+          "by": "采购评审",
+          "vote": "待查",
+          "objection": "低星评价能证明愿意换工具吗？",
+          "check": "看真实换购和续费记录，保留满意客户反例。"
+        }
+      ],
+      "response": "高价治理保留观察。出现付费缺口之前不开发。",
+      "evidence": [
+        {
+          "id": "J1",
+          "stance": "反证",
+          "kind": "竞品功能",
+          "title": "Atlassian Marketplace · Bulk Change Guard",
+          "quote": "Bulk edits you can preview, approve and undo",
+          "url": "https://marketplace.atlassian.com/apps/3444804642/bulk-change-guard-for-jira?tab=overview",
+          "origin": "公开材料",
+          "published": "2026-12-28 核查"
+        }
+      ]
+    }
+  ]
+}

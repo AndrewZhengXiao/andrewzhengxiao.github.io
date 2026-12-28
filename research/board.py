@@ -52,18 +52,18 @@ def _evidence(item: dict) -> str:
     </div>"""
 
 
-def _card(item: dict, n: int) -> str:
+def _card(item: dict, n: int, issue: int) -> str:
     reviews = "".join(_review(r) for r in item["reviews"]) or "<p>未提供复审意见</p>"
     sources = "".join(_evidence(s) for s in item["evidence"]) or "<p>暂无可展示的来源</p>"
     response = ""
     if item.get("response"):
         response = (f'<div class="review"><h3>提案方复答 · {_name(item["author"])}</h3>'
                     f'<p>{_e(item["response"])}</p></div>')
-    return f"""<article>
+    return f"""<article id="report-{issue}-{n}" tabindex="-1" aria-labelledby="title-{issue}-{n}">
       <div class="meta"><span class="index">{n:02}</span>{_badge(item['status'])}
         <span>{_name(item['author'])} 提案</span></div>
-      <h2>{_e(item['title'])}</h2>
-      <p class="buyer">{_e(item['buyer'])}</p>
+      <h2 id="title-{issue}-{n}">{_e(item['title'])}</h2>
+      <p class="buyer"><b>买方</b>{_e(item['buyer'])}</p>
       <div class="judgment"><h3>本轮判断</h3><p>{_e(item['reason'])}</p></div>
       <dl>
         <dt>具体痛点</dt><dd>{_e(item['pain'])}</dd>
@@ -79,33 +79,39 @@ def _card(item: dict, n: int) -> str:
       <details><summary>原文与反证 <span>{len(item['evidence'])}</span></summary>
         <p class="note">引文可回到来源核查。片段匹配不保证结论成立，报价、意向和团队实收须分开记录。</p>
         {sources}</details>
-      <footer>候选编号　{_e(item['id'])}</footer>
+      <footer>候选编号　{_e(item['id'])}<button type="button" class="back">返回候选目录 ↑</button></footer>
     </article>"""
 
 
-def _run(run: dict) -> str:
+def _run(run: dict, issue: int) -> str:
     cards = run["cards"]
-    first = run.get("id") == "research-01"
-    badge = "公开资料复审" if first else _name(run["chair"]) + " 主持"
-    diagram = _ORBIT.replace(">GPT<", ">需求<").replace(">Claude<", ">经营<").replace(">Gemini<", ">技术<") if first else _ORBIT
+    if run.get("id") == "review-05":
+        badge, diagram = "研究复审", _ROUTE
+    elif run.get("id") == "research-01":
+        badge = "公开资料复审"
+        diagram = _ORBIT.replace(">GPT<", ">需求<").replace(">Claude<", ">经营<").replace(">Gemini<", ">技术<")
+    else:
+        badge, diagram = _name(run["chair"]) + " 主持", _ORBIT
     methods = "".join(f"<dt>{_name(k)}</dt><dd>{_e(v)}</dd>" for k, v in run["models"].items())
     passed = "".join(f"<dt>{_name(n)} 弃权</dt><dd>{_e(v)}</dd>" for n, v in run.get("abstained", {}).items())
     queries = "".join(f"<li>{_e(q)}</li>" for q in run["queries"])
     options = "".join(
-        f'<button type="button" class="option" data-status="{_e(card["status"])}">'
+        f'<button type="button" class="option" aria-controls="report-{issue}-{n}" data-status="{_e(card["status"])}">'
         f'<span class="minirow"><span class="index">{n:02}</span>{_badge(card["status"])}</span>'
-        f'<strong>{_e(card["title"])}</strong><span class="brief">{_e(card["buyer"])}</span>'
+        f'<strong>{_e(card["title"])}</strong>'
         f'</button>' for n, card in enumerate(cards, 1))
-    filters = "".join(f'<button type="button" data-filter="{_e(s)}">{_e(s or "全部")}</button>'
-                      for s in ("", "试访", "待查", "搁置"))
-    articles = "".join(_card(c, i) for i, c in enumerate(cards, 1))
+    filters = "".join(
+        f'<button type="button" data-filter="{_e(s)}">{_e(s or "全部")}'
+        f'<span>{sum(not s or card["status"] == s for card in cards)}</span></button>'
+        for s in ("", "试访", "待查", "搁置"))
+    articles = "".join(_card(c, i, issue) for i, c in enumerate(cards, 1))
     empty = '<p class="empty">本期没有候选需求。</p>' if not cards else ""
     return f"""<section class="run">
       <div class="intro">
         <div class="lede">
-          <div class="meta"><time>{_e(run["date"])}</time>
+          <div class="meta"><span class="issue">NO. {issue:02}</span> <time>{_e(run["date"])}</time>
             <span class="divider"></span><span>{badge}</span>
-            <span class="divider"></span><span>{len(cards)} 个候选</span></div>
+            <span class="divider"></span><span>{len(cards)} 项候选</span></div>
           <h1>创业需求圆桌</h1><p>{_e(run["summary"])}</p>
         </div>
         {diagram}
@@ -113,7 +119,7 @@ def _run(run: dict) -> str:
       <div class="workspace">
         <aside>
           <div class="controls">
-            <div class="caption"><b>本期候选</b><output aria-live="polite"></output></div>
+            <div class="caption"><b>候选目录</b><output aria-live="polite"></output></div>
             <label class="search">
               <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor"
                 stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="5.5"/>
@@ -121,7 +127,7 @@ def _run(run: dict) -> str:
               <input type="search" placeholder="搜索需求、买家或证据" aria-label="搜索本期报告">
             </label>
             <div class="filters" role="group" aria-label="按判断筛选">{filters}</div>
-            <div class="choices">{options}</div>
+            <div class="choices" role="group" aria-label="选择候选">{options}</div>
           </div>
           <details class="method"><summary>评审与检索记录</summary>
             <dl>{methods}{passed}<dt>来源</dt><dd>{_e(run["source_mode"])}</dd>
@@ -130,11 +136,35 @@ def _run(run: dict) -> str:
           </details>
         </aside>
         <div class="content">{empty}{articles}
-          <p class="empty" hidden>没有符合条件的候选。请清空关键词或选择「全部」。</p>
+          <p class="empty" hidden>没有符合条件的候选。<button type="button" class="reset">清除筛选</button></p>
         </div>
       </div>
     </section>"""
 
+
+# A print-friendly illustration of the three procurement checks. Static paths
+# keep the page self-contained, including in the sandboxed archive.
+_THREADS = "".join(
+    f'<path d="M0 {64+t*4} Q42 {64-t*4} 74 64 C125 {64+t*7} 152 {27+t*4} 216 64 '
+    f'S313 {104-t*7} 358 64 Q401 {32+t*4} 432 {43+t*6}"/>'
+    for t in range(-6, 7))
+_ROUTE = f"""<svg class="route" viewBox="0 0 432 153" role="img" aria-label="找付款方，查能否拆购，对照自建">
+  <g fill="none" stroke="#377b69" stroke-width="1" opacity=".46">{_THREADS}</g>
+  <g stroke="#a7bcb1" stroke-dasharray="2 4"><path d="M74 2V114M216 2V114M358 2V114"/></g>
+  <g stroke="#f8f8f3" stroke-width="5" fill="#125846">
+    <circle cx="74" cy="64" r="25"/><circle cx="216" cy="64" r="25"/>
+    <circle cx="358" cy="64" r="25" fill="#a9562b"/>
+  </g>
+  <g fill="none" stroke="white" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="71" cy="59" r="4"/><path d="M63 72q1-7 8-7t8 7M80 59h5m-2.5-2.5v5"/>
+    <path d="M205 64h5q5 0 5-6h11m-3-3 3 3-3 3M210 64q5 0 5 6h11m-3-3 3 3-3 3"/>
+    <path d="M348 68v-9h7v9zm13 0V55h7v13zm-15 5h24"/>
+  </g>
+  <g text-anchor="middle" fill="#214239" font-size="16" font-weight="650">
+    <text x="74" y="134">找付款方</text><text x="216" y="134">查能否拆购</text>
+    <text x="358" y="134">对照自建</text>
+  </g>
+</svg>"""
 
 # Three intersecting lenses. No remote fonts, tracking pixels or external scripts.
 _ORBIT = """<svg class="orbit" viewBox="0 0 300 184" aria-hidden="true">
@@ -152,10 +182,11 @@ _ORBIT = """<svg class="orbit" viewBox="0 0 300 184" aria-hidden="true">
 </svg>"""
 
 _STYLE = """
-:root{--ink:#172e2b;--muted:#566a65;--line:#d7e0da;--green:#12634e;--tint:#ecf5ef}
+:root{--ink:#172f29;--muted:#53675f;--line:#d5ddd5;--green:#105c49;--tint:#eef5ef;--paper:#f8f8f3;
+ --mono:ui-monospace,"SFMono-Regular",Consolas,monospace;--serif:"Songti SC","STSong","Noto Serif CJK SC",serif}
 *{box-sizing:border-box}
-body{margin:0;background:#f5f7f3;color:var(--ink);font:15px/1.65 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
-main,header{max-width:1152px;width:92%;margin:auto}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+main,header{max-width:1184px;width:92%;margin:auto}
 [hidden]{display:none!important}
 button,input,select{font:inherit;color:inherit}
 button,select,summary{cursor:pointer}
@@ -165,57 +196,63 @@ a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid #337cbb;outline-offset:3px}
 h1,h2,h3,p,dl,dd,blockquote{margin:0}
 h1,h2{line-height:1.32;letter-spacing:-.035em}
-h1{font-size:clamp(32px,4.5vw,49px);margin:9px 0 13px}
-h2{font-size:clamp(23px,2.5vw,31px);margin:13px 0 5px}
+h1{font:700 clamp(34px,4.35vw,54px)/1.35 var(--serif);margin:11px 0 14px;letter-spacing:.04em}
+h1:after{content:"";display:inline-block;vertical-align:.04em;margin-left:.18em;width:.17em;height:.17em;background:#b25d31}
+h2{font-size:clamp(22px,2.4vw,30px);margin:13px 0 8px;letter-spacing:.005em;text-wrap:balance}
 h3{font-size:14px;color:var(--green);margin-bottom:3px}
 header,.brand,.period,.demo,.intro,.meta,.caption,.review-top,.minirow,.search,.filters{display:flex;align-items:center}
-header{min-height:72px;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:14px 0}
+header{min-height:74px;justify-content:space-between;gap:12px;border-bottom:1px solid #afbeb3;padding:15px 0}
 .brand{gap:11px;font-size:17px;letter-spacing:.03em;font-weight:750}
-.brand span{font-size:10px;letter-spacing:.17em;color:var(--muted);font-weight:650}
+.brand span{font:600 11px var(--mono);letter-spacing:.15em;color:var(--muted);border-left:1px solid var(--line);padding-left:12px}
 .demo{font-size:13px;font-weight:650;line-height:1.6;background:#fbedcc;color:#714812;border-radius:6px;padding:6px 12px}
 .period{gap:10px;color:var(--muted);font-size:13px}
 select{font-weight:600;max-width:210px;border:1px solid var(--line);border-radius:7px;padding:7px 10px;background:#fff;color:var(--ink)}
-.intro{justify-content:space-between;gap:3%;padding:30px 0}
+.intro{justify-content:space-between;gap:5%;padding:36px 0 38px}
+.route{width:37%;flex:none}
+.issue{font:700 12px var(--mono);letter-spacing:.05em;background:var(--green);color:white;padding:4px 8px;border-radius:3px}
 .lede{max-width:780px}
 .meta{gap:12px;color:var(--muted);font-size:13px;flex-wrap:wrap}
 time,.index,.caption output{font-variant-numeric:tabular-nums}
 time,.index{font-weight:700;color:var(--green)}
 .divider{width:3px;height:3px;border-radius:50%;background:#95a9a0}
-.lede p{line-height:1.8;color:#3f5751;font-size:16px}
+.lede p{line-height:1.85;color:#3e544c;font-size:16px;text-wrap:pretty}
 .orbit{width:27%;flex-shrink:0;max-height:182px}
-.workspace{display:grid;grid-template-columns:minmax(250px,29%) minmax(0,1fr);gap:28px;align-items:start;margin-bottom:60px}
+.workspace{display:grid;grid-template-columns:minmax(276px,28%) minmax(0,1fr);gap:32px;align-items:start;margin-bottom:60px}
 .caption,.review-top{justify-content:space-between}
 .caption{margin:2px 0 12px}
-.caption b{font-size:17px}
-.caption output,.brief,.note,footer,.buyer,.method{color:var(--muted);font-size:13px}
-.search,.option,article,.empty{background:#fff;border:1px solid var(--line);border-radius:12px}
+.caption b{font-size:18px;letter-spacing:.04em}
+.caption output{font-family:var(--mono)}
+.caption output,.note,footer,.buyer,.method{color:var(--muted);font-size:13px}
+.search,article,.empty{background:#fff;border:1px solid var(--line);border-radius:10px}
 .search{gap:10px;padding:10px 14px;color:var(--muted);border-radius:8px}
 .search:focus-within{border-color:var(--green);box-shadow:0 0 0 2px #12634e33}
 .search input{background:none;border:none;outline:none;min-width:0;width:100%;font-size:14px;padding:0}
 .search input::-moz-placeholder{color:#657771}
 .search input::placeholder{color:#657771}
-.filters{gap:5px;margin:12px 0 16px}
-.filters button{flex:1;border-radius:7px;font-size:14px;padding:6px 0;color:var(--muted)}
+.filters{gap:4px;margin:12px 0 16px}
+.filters span{font:12px var(--mono);margin-left:5px}
+.filters button{flex:1;border-radius:6px;font-size:14px;padding:7px 0;color:var(--muted)}
 .filters button:hover,.option:hover{background:#eef2ee}
 .filters button[aria-pressed=true]{background:#214d43;color:white}
-.choices{display:grid;gap:10px}
-.option{text-align:left;display:block;width:100%;padding:16px 18px}
-.option[aria-pressed=true]{border-color:#287b66;box-shadow:inset 3px 0 0 var(--green);background:#f0f8f2}
+.choices{display:grid;gap:3px}
+.option{text-align:left;display:block;width:100%;padding:14px 16px;border-top:1px solid var(--line);position:relative}
+.option[aria-pressed=true]:after{content:"→";position:absolute;right:16px;top:11px;font-size:17px;color:var(--green)}
+.option[aria-pressed=true]{border-color:transparent;box-shadow:inset 3px 0 0 var(--green);border-radius:0 8px 8px 0;background:#e2eee5;color:#103e33}
 .minirow{gap:10px}
-.index{white-space:nowrap;flex-shrink:0;letter-spacing:.07em;font-size:13px}
-.option strong,.option .brief{display:block}
-.option strong{margin:7px 0 2px;font-size:16px;line-height:1.45}
-.option .brief{line-height:1.6}
+.index{white-space:nowrap;flex-shrink:0;letter-spacing:.07em;font:600 13px var(--mono)}
+.option strong{display:block;margin:6px 0 0;font-size:16px;line-height:1.5}
 .badge{padding:2px 9px;border-radius:5px;white-space:nowrap;font-size:12px;font-weight:700}
 .green{background:#d9eee3;color:#0d6449}
 .yellow{background:#f9ecd0;color:#83540e}
 .grey{background:#e9edec;color:#50605d}
 .pink{background:#fbe2de;color:#953e32}
-article{padding:clamp(20px,3vw,36px);box-shadow:0 5px 14px #253d3106;margin-bottom:20px}
+article{padding:clamp(22px,2.75vw,36px);box-shadow:0 4px 20px #18382a06;margin-bottom:20px}
+article,.controls{scroll-margin-top:14px}
+article:focus-visible{outline:2px solid #487a6b}
 .buyer{font-size:15px}
-.buyer:before{content:"买方　";font-size:13px;color:var(--green);font-weight:700}
-.judgment{background:var(--tint);padding:15px 20px;border-radius:8px;margin:20px 0}
-dl{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px 16px;margin:22px 0}
+.buyer b{margin-right:12px;font-size:13px;color:var(--green);font-weight:700}
+.judgment{background:var(--tint);padding:16px 20px;border-radius:6px;margin:22px 0;line-height:1.8}
+dl{display:grid;grid-template-columns:88px minmax(0,1fr);gap:17px 15px;margin:25px 0;line-height:1.8}
 dt{font-weight:650;font-size:14px;color:var(--muted)}
 .steps{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:24px}
 .steps section{border-top:2px solid #96bbac;padding-top:12px}
@@ -237,9 +274,11 @@ summary span{background:#edf1ee;font-size:12px;color:var(--muted);border-radius:
 .review .note{margin-top:6px}
 .source{font-size:14px}
 blockquote{margin:11px 0 7px;white-space:pre-wrap;border-left:3px solid var(--line);padding:3px 0 3px 15px;color:#384c46}
-footer{border-top:1px solid var(--line);padding-top:14px;font-size:12px}
+footer{border-top:1px solid var(--line);padding-top:14px;font-size:12px;display:flex;justify-content:space-between;align-items:center}
+.back,.reset{color:var(--green);font-weight:650;font-size:14px;padding:6px 0}
+.back:hover,.reset:hover{text-decoration:underline;text-underline-offset:4px}
 .empty{color:var(--muted);padding:35px 20px;text-align:center}
-html:not(.active) .controls,html:not(.active) .period{display:none}
+html:not(.active) .back,html:not(.active) .controls,html:not(.active) .period{display:none}
 html:not(.active) .workspace{display:block}
 @media(max-width:920px){
   .workspace{gap:16px;grid-template-columns:245px minmax(0,1fr)}
@@ -247,21 +286,25 @@ html:not(.active) .workspace{display:block}
   .steps{grid-template-columns:1fr}
   dl{gap:12px 14px}
 }
-@media(max-width:740px){
+@media(max-width:760px){
   header{min-height:58px;flex-wrap:wrap;gap:10px}
   .demo{order:3;width:100%;justify-content:center}
   .period{gap:6px}
   .period>span{display:none}
   .brand{font-size:15px;gap:7px}
   .brand svg{width:25px}
-  .orbit,.caption,.option .brief{display:none}
-  .intro{padding:22px 0}
+  .orbit,.caption,.option[aria-pressed=true]:after{display:none}
+  .intro{display:block;padding:20px 0}
+  .route{display:block;width:100%;max-width:330px;margin:10px auto 0}
+  .meta{gap:8px;font-size:12px}
+  .issue{font-size:11px}
+  h1{margin:8px 0}
   .lede p{font-size:15px}
   .workspace{grid-template-columns:100%;gap:2px}
   .search input{font-size:16px}
   .filters{margin:8px 0 10px}
   .choices{gap:6px}
-  .option{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px}
+  .option{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:0}
   .option strong{font-size:14px;margin:0}
   .minirow{gap:7px;flex-shrink:0}
   .method{margin:8px 0;border:0}
@@ -277,7 +320,7 @@ html:not(.active) .workspace{display:block}
 }
 @media print{
   body{background:#fff}
-  .controls,.period,.orbit{display:none}
+  .controls,.period,.orbit,.back,.empty[hidden],.reset{display:none}
   .workspace,article[hidden]{display:block!important}
   article{box-shadow:none}
   .run[hidden]{display:none}
@@ -318,9 +361,32 @@ _JS = """
     opts.forEach((b, i) => b.addEventListener('click', () => {
       active = i;
       refresh();
-      if (matchMedia('(max-width: 760px)').matches) pages[i].scrollIntoView({ block: 'start' });
+      if (matchMedia('(max-width: 760px)').matches || pages[i].getBoundingClientRect().top < 0) {
+        pages[i].scrollIntoView({ block: 'start' });
+      }
+      pages[i].focus({preventScroll: true});
     }));
     filters.forEach(b => b.addEventListener('click', () => {status = b.dataset.filter; refresh();}));
+    run.querySelector('.choices').addEventListener('keydown', event => {
+      const visible = opts.filter(b => !b.hidden);
+      const i = visible.indexOf(event.target);
+      if (i < 0 || event.ctrlKey || event.altKey || event.metaKey) return;
+      const last = visible.length - 1;
+      const to = {ArrowDown: i === last ? 0 : i + 1, ArrowUp: i === 0 ? last : i - 1, Home: 0, End: last};
+      if (typeof to[event.key] === "number") {
+        event.preventDefault();
+        visible[to[event.key]].focus();
+      }
+    });
+    run.querySelectorAll('.back').forEach(b => b.addEventListener('click', () => {
+      run.querySelector('.controls').scrollIntoView({block: 'start'});
+      opts[active].focus();
+    }));
+    message.querySelector('button').addEventListener('click', () => {
+      input.value = status = '';
+      refresh();
+      input.focus();
+    });
     input.addEventListener('input', refresh);
     refresh();
   });
@@ -342,7 +408,7 @@ def render(runs: list[dict], demo: bool = False) -> str:
     demo_note = '<b class="demo">示例数据 · 未调用三家 API</b>' if demo else ""
     periods = "".join(f'<option>{_e(run["date"])} · 第 {len(runs)-i} 期</option>'
                       for i, run in enumerate(runs))
-    sections = "".join(_run(run) for run in runs)
+    sections = "".join(_run(run, len(runs) - i) for i, run in enumerate(runs))
     if not sections:
         sections = '<h1>创业需求圆桌</h1><p class="empty">暂无已完成的圆桌记录。</p>'
     return f"""<!doctype html>
@@ -357,11 +423,10 @@ def render(runs: list[dict], demo: bool = False) -> str:
 </head><body>
 <header>
   <div class="brand">
-    <svg width="29" height="29" viewBox="0 0 32 32" aria-hidden="true">
-      <circle cx="16" cy="11" r="10" fill="#1a755e"/>
-      <circle cx="11" cy="20" r="10" fill="#cd8948" opacity=".82"/>
-      <circle cx="21" cy="20" r="10" fill="#4f839e" opacity=".85"/>
-      <circle cx="16" cy="17" r="3" fill="#fff"/>
+    <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+      <path fill="#12604d" d="M1 3h13c0 7 2 11 6 14l-5 12C8 25 1 17 1 3Z"/>
+      <path fill="#408975" d="M31 3H18c0 6 1 9 4 12 6-3 9-7 9-12Z"/>
+      <circle fill="#c06732" cx="23" cy="24" r="5.5"/>
     </svg>
     创业研究室 <span>VENTURE REVIEW</span>
   </div>

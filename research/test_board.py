@@ -39,6 +39,25 @@ class BoardTests(unittest.TestCase):
         self.assertNotIn("示例数据", render([data]))
         self.assertIn("暂无已完成", render([]))
 
+    def test_editorial_review_and_previous_issue(self):
+        data = sample()
+        data.update(id="review-05", chair="研究复审", models={"采购": "核对预算"})
+        for card in data["cards"]:
+            card["author"] = "产品"
+            card["reviews"][0]["by"] = "采购"
+        data["cards"].append(dict(data["cards"][-1], title="额外搁置方向"))
+        page = render([data])
+        for text in ("找付款方", "查能否拆购", "对照自建", "搁置<span>2</span>",
+                     'aria-controls="report-1-4"', 'id="report-1-4"', "额外搁置方向"):
+            self.assertIn(text, page)
+        for name in ("GPT", "Claude", "Gemini"):
+            self.assertNotIn(name, page)
+        archive = render([data, sample()])
+        self.assertIn('id="report-2-4"', archive)
+        self.assertIn('id="report-1-3"', archive)
+        self.assertIn("Gemini 主持", archive)
+        self.assertNotIn("<article hidden", archive)
+
     def test_html_and_links(self):
         data = sample()
         payload = '"><script>evil()</script>'

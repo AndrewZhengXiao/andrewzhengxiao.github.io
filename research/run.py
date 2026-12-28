@@ -52,9 +52,12 @@ def run(mode, root=ROOT):
         return
     paths = sorted((root / "archive").glob("????-??-??.json"), reverse=True)
     reports = [read(p) for p in paths[:24]]
-    initial = root / "initial.json"
-    if initial.exists() and len(reports) < 24:
-        reports.append(read(initial))
+    # Editorial reviews do not consume an automatic run or its daily id.
+    for name in ("review-05.json", "initial.json"):
+        path = root / name
+        if path.exists():
+            reports.append(read(path))
+    reports = sorted(reports, key=lambda r: r["date"], reverse=True)[:24]
     if mode in ("live", "rebuild"):
         layout(root, "")  # reject broken user templates before any paid operations
         if mode == "rebuild" or any(p.stem == day for p in paths):
